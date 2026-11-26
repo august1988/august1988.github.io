@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ============================================================
+     [แก้ไข] ชื่อที่แสดงบนแท็บของเบราว์เซอร์
+     ============================================================ -->
+<title>คู่มือและขั้นตอนการติดตั้ง Windows  ด้วยตนเอง
+</title>
+
+<!-- ฟอนต์ Prompt จาก Google Fonts (ต้องต่ออินเทอร์เน็ตตอนเปิดเว็บ)
+     ถ้าอยากเปลี่ยนเป็น Kanit ให้แก้ทั้งลิงก์ด้านล่าง และแก้ font-family ในส่วน CSS (ค้นหาคำว่า "Prompt") -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- ไอคอน FontAwesome (ค้นหาไอคอนอื่นได้ที่ https://fontawesome.com/search?o=r&m=free) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ============================================================
+   ส่วนที่ 1: CSS ตกแต่งหน้าตาเว็บ
+   ------------------------------------------------------------
+   [แก้ไข] เปลี่ยนสีของทั้งเว็บได้ที่ตัวแปรด้านล่างนี้ที่เดียว
+   ============================================================ */
+:root {
+  --blue:        #0067c0;   /* สีฟ้าหลัก (สไตล์ Windows 11) */
+  --blue-dark:   #004f93;   /* สีฟ้าเข้ม (ตอนเอาเมาส์ชี้) */
+  --blue-light:  #e8f2fc;   /* สีฟ้าอ่อน (พื้นหลังไอคอน/กล่อง) */
+  --dark:        #202020;   /* สีเทาเข้ม (ตัวหนังสือหลัก) */
+  --gray:        #605e5c;   /* สีเทา (ตัวหนังสือรอง) */
+  --bg:          #f3f6fb;   /* สีพื้นหลังเว็บ */
+  --white:       #ffffff;
+  --border:      #e1e6ee;
+  --warn-bg:     #fff6e5;
+  --warn:        #b26a00;
+  --radius:      16px;      /* ความโค้งมนของการ์ด */
+  --shadow:      0 4px 18px rgba(0, 40, 90, .08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Prompt', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ---------- แถบด้านบน (Header) + เมนูไอคอน ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,.85);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 20px; gap: 16px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--blue); }
+.brand i { font-size: 1.5rem; }
+.brand span { font-size: 1rem; }
+
+.nav { display: flex; gap: 6px; }
+.nav button {
+  display: flex; align-items: center; gap: 8px;
+  border: none; background: transparent; cursor: pointer;
+  font-family: inherit; font-size: .95rem; color: var(--gray);
+  padding: 9px 16px; border-radius: 10px;
+  transition: .2s;
+}
+.nav button:hover { background: var(--blue-light); color: var(--blue); }
+.nav button.active { background: var(--blue); color: #ffffff; }
+
+/* ---------- พื้นที่เนื้อหา ---------- */
+main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 90px; }
+
+/* หน้าต่างๆ: ซ่อนไว้ทั้งหมด แล้วโชว์เฉพาะหน้าที่มีคลาส active */
+.page { display: none; animation: fade .35s ease; }
+.page.active { display: block; }
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.page-title { font-size: 1.8rem; font-weight: 600; margin-bottom: 6px; }
+.page-title i { color: var(--blue); margin-right: 10px; }
+.page-sub { color: var(--gray); margin-bottom: 26px; }
+
+.card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 26px;
+}
+
+/* ---------- หน้าแรก (Home) ---------- */
+.hero {
+  background: linear-gradient(135deg, #0067c0 0%, #2b9bff 100%);
+  color: #fff; border-radius: 22px; padding: 44px 34px;
+  display: flex; align-items: center; gap: 30px;
+  box-shadow: 0 10px 30px rgba(0, 103, 192, .3);
+}
+.hero-icon { font-size: 5.5rem; opacity: .95; }
+.hero h1 { font-size: 2rem; line-height: 1.3; margin-bottom: 10px; }
+.hero p { opacity: .92; }
+.hero .btn { margin-top: 18px; background: #fff; color: var(--blue); }
+.hero .btn:hover { background: var(--blue-light); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 22px; }
+.grid-menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 22px; }
+
+.card h3 { font-size: 1.2rem; margin-bottom: 12px; }
+.card h3 i { color: var(--blue); margin-right: 8px; }
+.card ul { padding-left: 22px; }
+.card li { margin-bottom: 6px; }
+
+.member { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+.member:last-child { border-bottom: none; }
+.member i { color: var(--blue); width: 22px; text-align: center; }
+
+/* การ์ดเมนูลัดในหน้าแรก */
+.menu-card {
+  cursor: pointer; text-align: center; transition: .25s;
+}
+.menu-card:hover { transform: translateY(-5px); border-color: var(--blue); }
+.menu-card .ico {
+  width: 66px; height: 66px; border-radius: 18px; margin: 0 auto 12px;
+  background: var(--blue-light); color: var(--blue);
+  display: grid; place-items: center; font-size: 1.8rem;
+}
+.menu-card p { color: var(--gray); font-size: .9rem; }
+
+/* ---------- ปุ่ม ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--blue); color: #fff; text-decoration: none;
+  border: none; cursor: pointer; font-family: inherit; font-size: .95rem;
+  padding: 10px 22px; border-radius: 10px; transition: .2s;
+}
+.btn:hover { background: var(--blue-dark); }
+
+/* ---------- ขั้นตอนการติดตั้ง (Step-by-step) ---------- */
+.step { display: flex; gap: 20px; margin-bottom: 22px; }
+.step-no {
+  flex: none; width: 46px; height: 46px; border-radius: 50%;
+  background: var(--blue); color: #fff; font-weight: 600; font-size: 1.15rem;
+  display: grid; place-items: center; position: relative;
+}
+/* เส้นเชื่อมระหว่างขั้นตอน */
+.step:not(:last-child) .step-no::after {
+  content: ''; position: absolute; top: 50px; left: 50%;
+  width: 2px; height: calc(100% + 100px); background: var(--border);
+  transform: translateX(-50%); z-index: -1;
+}
+.step-body { flex: 1; min-width: 0; }
+.step-body h3 { font-size: 1.2rem; margin-bottom: 8px; }
+.step-body ol, .step-body ul { padding-left: 22px; margin-bottom: 12px; }
+.step-body li { margin-bottom: 4px; }
+
+.tip, .warn {
+  border-radius: 10px; padding: 10px 14px; margin: 10px 0; font-size: .92rem;
+}
+.tip  { background: var(--blue-light); color: var(--blue-dark); }
+.warn { background: var(--warn-bg); color: var(--warn); }
+
+/* ช่องใส่รูปภาพประกอบ */
+.step-figure { margin-top: 12px; }
+.step-figure img {
+  width: 100%; max-width: 640px; border-radius: 12px;
+  border: 1px solid var(--border); display: block;
+}
+.step-figure .placeholder { display: none; }
+/* ถ้าไม่พบไฟล์รูป จะซ่อนรูปแล้วแสดงกรอบเทาแทน */
+.step-figure.empty img { display: none; }
+.step-figure.empty .placeholder {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  max-width: 640px; height: 200px; gap: 6px;
+  border: 2px dashed #b9c6d8; border-radius: 12px;
+  color: #8796ab; background: #f8fafd; font-size: .9rem; text-align: center; padding: 10px;
+}
+.step-figure .placeholder i { font-size: 2rem; }
+
+
+/* ---------- ช่องกดเลือกเวอร์ชัน Windows ---------- */
+.os-tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+.os-tab {
+  flex: 1; min-width: 150px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--white); color: var(--gray);
+  border: 2px solid var(--border); border-radius: 14px; cursor: pointer;
+  font-family: inherit; font-size: 1rem; font-weight: 500;
+  padding: 14px 18px; transition: .2s; box-shadow: var(--shadow);
+}
+.os-tab i { font-size: 1.3rem; }
+.os-tab:hover { border-color: var(--blue); color: var(--blue); }
+.os-tab.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+.os-panel { display: none; }
+.os-panel.active { display: block; animation: fade .35s ease; }
+.acc-body code, .step-body code {
+  background: #eef2f7; padding: 2px 8px; border-radius: 6px; font-size: .88rem; color: #c7254e;
+}
+
+/* ---------- กรอบวิดีโอ (อัตราส่วน 16:9) ---------- */
+.video-wrap {
+  position: relative; width: 100%; max-width: 720px; aspect-ratio: 16 / 9;
+  margin-top: 14px; border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--border); background: #000;
+}
+.video-wrap iframe, .video-wrap video {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+}
+.video-caption { color: var(--gray); font-size: .88rem; margin-top: 8px; }
+
+/* ---------- ศูนย์ดาวน์โหลด ---------- */
+.dl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.dl-card { display: flex; flex-direction: column; gap: 10px; }
+.dl-card .ico {
+  width: 58px; height: 58px; border-radius: 16px; background: var(--blue-light);
+  color: var(--blue); display: grid; place-items: center; font-size: 1.6rem;
+}
+.dl-card h3 { margin: 0; }
+.dl-card p { color: var(--gray); font-size: .93rem; flex: 1; }
+.dl-meta { font-size: .82rem; color: var(--gray); }
+.dl-meta span { margin-right: 14px; }
+
+/* ---------- ปัญหาที่พบบ่อย (Accordion) ---------- */
+.acc { background: var(--white); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 14px; overflow: hidden; box-shadow: var(--shadow); }
+.acc-head {
+  width: 100%; text-align: left; border: none; background: none; cursor: pointer;
+  font-family: inherit; font-size: 1.05rem; font-weight: 500; color: var(--dark);
+  padding: 18px 22px; display: flex; align-items: center; gap: 12px;
+}
+.acc-head i.lead { color: var(--blue); }
+.acc-head .arrow { margin-left: auto; transition: .25s; color: var(--gray); }
+.acc.open .arrow { transform: rotate(180deg); }
+.acc-body { display: none; padding: 0 22px 20px 56px; }
+.acc.open .acc-body { display: block; }
+.acc-body ol, .acc-body ul { padding-left: 20px; margin-bottom: 8px; }
+.acc-body code {
+  background: #eef2f7; padding: 2px 8px; border-radius: 6px; font-size: .88rem; color: #c7254e;
+}
+
+/* ---------- ส่วนท้ายเว็บ ---------- */
+footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20px; }
+
+/* ============================================================
+   Responsive: หน้าจอมือถือ/แท็บเล็ต
+   ============================================================ */
+@media (max-width: 800px) {
+  .grid-2, .grid-menu { grid-template-columns: 1fr; }
+  .hero { flex-direction: column; text-align: center; padding: 32px 22px; }
+  .hero h1 { font-size: 1.5rem; }
+  .brand span { font-size: .85rem; }
+  .step { gap: 14px; }
+
+  /* บนมือถือ เมนูไอคอนจะย้ายไปอยู่ด้านล่างจอ */
+  .topbar-inner { justify-content: center; }
+  .nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+    background: #fff; border-top: 1px solid var(--border);
+    justify-content: space-around; padding: 6px 4px; gap: 0;
+  }
+  .nav button { flex-direction: column; gap: 2px; font-size: .68rem; padding: 6px 8px; flex: 1; }
+  .nav button i { font-size: 1.2rem; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============================================================
+     ส่วนที่ 2: แถบเมนูไอคอน (Navigation)
+     ------------------------------------------------------------
+     - data-page="..." ต้องตรงกับ id ของหน้าด้านล่าง (อย่าแก้ค่านี้ ถ้าไม่ได้เปลี่ยน id หน้า)
+     - [แก้ไข] ชื่อเมนูแก้ที่ข้อความในแท็ก <span>
+     - [แก้ไข] เปลี่ยนไอคอนที่ class เช่น "fa-house" ไปเป็นชื่อไอคอนอื่นของ FontAwesome
+     ============================================================ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <i class="fa-brands fa-windows"></i>
+      <!-- [แก้ไข] ชื่อสั้นๆ ที่มุมซ้ายบนของเว็บ -->
+      <span>คู่มือติดตั้ง WindowsและWindows os ต่างๆ</span>
+    </div>
+    <nav class="nav">
+      <button data-page="home" class="active"><i class="fa-solid fa-house"></i><span>หน้าแรก</span></button>
+      <button data-page="install"><i class="fa-solid fa-list-check"></i><span>วิธีติดตั้งWindows</span></button>
+      <button data-page="download"><i class="fa-solid fa-download"></i><span>ดาวน์โหลด</span></button>
+      <button data-page="trouble"><i class="fa-solid fa-screwdriver-wrench"></i><span>แก้ปัญหา</span></button>
+    </nav>
+  </div>
+</header>
+
+
+
+
+<!-- ============================================================
+     หน้าที่ 1: หน้าแรก (HOME)
+     ============================================================ -->
+<section class="page active" id="home">
+
+  <div class="hero">
+    <div class="hero-icon"><i class="fa-brands fa-windows"></i></div>
+    <div>
+      <!-- [แก้ไข] ชื่อโครงงานหลัก -->
+      <h1>การศึกษาขั้นตอนการติดตั้งระบบปฏิบัติการ Windows และโปรแกรมพื้นฐานที่จำเป็น
+      </h1>
+      <!-- [แก้ไข] คำอธิบายสั้นๆ ใต้ชื่อโครงงาน -->
+      <p>โครงงานวิชา IS (Independent Study) — เรียนรู้การติดตั้งระบบปฏิบัติการด้วยตัวเอง ตั้งแต่เตรียมอุปกรณ์จนใช้งานได้จริง</p>
+      <button class="btn" onclick="showPage('install')"><i class="fa-solid fa-play"></i> เริ่มดูขั้นตอน</button>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <!-- [แก้ไข] ส่วนวัตถุประสงค์: เพิ่ม/ลบข้อได้โดยแก้บรรทัด <li>...</li> -->
+    <div class="card">
+      <h3><i class="fa-solid fa-bullseye"></i>วัตถุประสงค์ของโครงงาน</h3>
+      <ul>
+        <li>1. เพื่อศึกษาขั้นตอนการติดตั้งระบบปฏิบัติการ Windows อย่างถูกต้อง</li>
+        <li>2. เพื่อศึกษาวิธีการเตรียมอุปกรณ์และไฟล์ที่จำเป็นก่อนการติดตั้ง Windows</li>
+        <li>3. เพื่อจัดทำคู่มือขั้นตอนการติดตั้ง Windows และโปรแกรมพื้นฐานสำหรับผู้ที่สนใจนำไปใช้งานได้อย่างถูกต้อง</li>
+      </ul>
+    </div>
+
+    <!-- [แก้ไข] ส่วนผู้จัดทำ: แก้ชื่อ รหัสนักเรียน ครูที่ปรึกษา ได้ที่นี่ -->
+    <div class="card">
+      <h3><i class="fa-solid fa-users"></i>ผู้จัดทำ</h3>
+      <div class="member"><i class="fa-solid fa-user"></i> เด็กชายธนกร ชูสาย (เลขที่ 9)</div>
+      <div class="member"><i class="fa-solid fa-user"></i> เด็กชาย ธนภัทร เย็นใจ  (เลขที่ 11)</div>
+      <div class="member"><i class="fa-solid fa-user"></i> เด็กชายธิติวัฒน์ ฉิมพงษ์ (เลขที่ 14)</div>
+      <div class="member"><i class="fa-solid fa-user"></i> เด็กชายธีรภัทร พลเยี่ยม (เลขที่ 15)</div>
+      <div class="member"><i class="fa-solid fa-school"></i> ชั้น ม.2/3 โรงเรียนสาธิตมหาวิทยาลัยราชภัฏพระนครศรีอยุธยา</div>
+      <div class="member"><i class="fa-solid fa-chalkboard-user"></i> ครูที่ปรึกษา: ครูวสุนันท์ ปรีชุ่ม</div>
+    </div>
+  </div>
+
+  <!-- การ์ดเมนูลัด (คลิกเพื่อไปหน้านั้น) — ไม่ต้องแก้ไข ยกเว้นข้อความคำอธิบาย -->
+  <div class="grid-menu">
+    <div class="card menu-card" onclick="showPage('install')">
+      <div class="ico"><i class="fa-solid fa-list-check"></i></div>
+      <h3>วิธีติดตั้ง</h3>
+      <p>ทำตามทีละขั้นตอน พร้อมภาพประกอบ</p>
+    </div>
+    <div class="card menu-card" onclick="showPage('download')">
+      <div class="ico"><i class="fa-solid fa-download"></i></div>
+      <h3>ศูนย์ดาวน์โหลด</h3>
+      <p>ไฟล์และโปรแกรมที่จำเป็น</p>
+    </div>
+    <div class="card menu-card" onclick="showPage('trouble')">
+      <div class="ico"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+      <h3>แก้ปัญหา</h3>
+      <p>ปัญหาที่พบบ่อยและวิธีแก้ไข</p>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ============================================================
+     หน้าที่ 2: ขั้นตอนการติดตั้ง (INSTALLATION GUIDE)
+     ------------------------------------------------------------
+     วิธีใส่รูปภาพประกอบ (ง่ายที่สุด):
+       1) สร้างโฟลเดอร์ชื่อ images ไว้ในที่เดียวกับไฟล์ index.html นี้
+       2) เอารูปไปวางในโฟลเดอร์ แล้วตั้งชื่อตามที่เขียนไว้ใน src="images/..." ของแต่ละขั้นตอน
+          เช่น step1.jpg, step2.jpg ...
+       3) เปิดเว็บใหม่ รูปจะขึ้นเอง (ถ้ายังไม่มีรูปจะแสดงกรอบเทา "ใส่รูปภาพที่นี่")
+     อยากเปลี่ยนชื่อไฟล์รูป: แก้ที่ src="images/ชื่อไฟล์.jpg" ได้เลย
+     อยากเพิ่มขั้นตอนใหม่: คัดลอกบล็อก <div class="step">...</div> ทั้งก้อน แล้วแก้เลขและเนื้อหา
+     ============================================================ -->
+<section class="page" id="install">
+  <h2 class="page-title"><i class="fa-solid fa-list-check"></i><span id="install-title">วิธีติดตั้ง Windows 11</span></h2>
+  <p class="page-sub">เลือกเวอร์ชันที่ต้องการด้านล่าง แล้วทำตามทีละขั้นตอนตั้งแต่เตรียมอุปกรณ์จนติดตั้งเสร็จสมบูรณ์</p>
+
+
+  <!-- ===== ช่องกดเลือกเวอร์ชัน Windows ===== -->
+  <div class="os-tabs" role="tablist">
+    <button class="os-tab active" data-os="win11"><i class="fa-brands fa-windows"></i><span>Windows 11</span></button>
+    <button class="os-tab" data-os="win10"><i class="fa-brands fa-windows"></i><span>Windows 10</span></button>
+    <button class="os-tab" data-os="custom"><i class="fa-solid fa-sliders"></i><span>Windows GhostSpectre</span></button>
+    <button class="os-tab" data-os="custom2"><i class="fa-solid fa-sliders"></i><span>Windows kernel</span></button>
+    <button class="os-tab" data-os="flash"><i class="fa-brands fa-usb"></i><span>วิธีลงไฟล์ Flash Drive</span></button>
+  </div>
+
+  <div class="card os-panel active" id="os-win11">
+
+    <!-- ===== ขั้นตอนที่ 1 ===== -->
+    <div class="step">
+      <div class="step-no">1</div>
+      <div class="step-body">
+        <h3>ตรวจสอบเครื่องและเตรียมอุปกรณ์</h3>
+        <p>เครื่องที่จะติดตั้ง Windows 11 ควรมีคุณสมบัติขั้นต่ำดังนี้</p>
+        <ul>
+          <li>หน่วยประมวลผล 1 GHz ขึ้นไป อย่างน้อย 2 คอร์ (64-bit)</li>
+          <li>RAM อย่างน้อย 4 GB</li>
+          <li>พื้นที่เก็บข้อมูลอย่างน้อย 64 GB</li>
+          <li>รองรับ UEFI / Secure Boot และมี TPM 2.0</li>
+        </ul>
+        <p>อุปกรณ์ที่ต้องเตรียม: Flash Drive ขนาด 8 GB ขึ้นไป และคอมพิวเตอร์ที่ต่ออินเทอร์เน็ตเพื่อดาวน์โหลดไฟล์</p>
+        <div class="warn"><i class="fa-solid fa-triangle-exclamation"></i> สำรองข้อมูลสำคัญไว้ก่อนเสมอ เพราะการติดตั้งอาจทำให้ข้อมูลในไดรฟ์ถูกลบ</div>
+        <!-- [แก้ไข] รูปภาพขั้นตอนที่ 1: เปลี่ยนชื่อไฟล์ใน src ได้ -->
+        <figure class="step-figure">
+          <img src="images/step1.jpg" alt="ตรวจสอบคุณสมบัติเครื่อง" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/step1.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <!-- ===== ขั้นตอนที่ 2 ===== -->
+    <div class="step">
+      <div class="step-no">2</div>
+      <div class="step-body">
+        <h3>ดาวน์โหลดไฟล์ติดตั้ง Windows 11 (ISO)</h3>
+        <ol>
+          <li>ไปที่หน้า <b>ศูนย์ดาวน์โหลด</b> แล้วกดดาวน์โหลดไฟล์ ISO ของ Windows 11</li>
+          <li>เลือกภาษาเป็น <b>ภาษาไทย</b> หรือ English ตามต้องการ</li>
+          <li>รอดาวน์โหลดจนเสร็จ (ไฟล์ขนาดประมาณ 5–6 GB)</li>
+        </ol>
+        <figure class="step-figure">
+          <img src="images/step2.jpg" alt="ดาวน์โหลดไฟล์ ISO" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/step2.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <!-- ===== ขั้นตอนที่ 3 ===== -->
+    <div class="step">
+      <div class="step-no">3</div>
+      <div class="step-body">
+        <h3>สร้าง Flash Drive สำหรับบูต ด้วยโปรแกรม Rufus</h3>
+        <ol>
+          <li>เสียบ Flash Drive เข้าเครื่อง แล้วเปิดโปรแกรม <b>Rufus</b></li>
+          <li>ที่ช่อง <b>Device</b> เลือก Flash Drive ของเรา</li>
+          <li>กดปุ่ม <b>SELECT</b> แล้วเลือกไฟล์ ISO ของ Windows 11</li>
+          <li>ที่ Partition scheme เลือก <b>GPT</b> และ Target system เป็น <b>UEFI</b></li>
+          <li>กด <b>START</b> แล้วรอจนแถบสถานะขึ้นว่า READY</li>
+        </ol>
+        <div class="warn"><i class="fa-solid fa-triangle-exclamation"></i> ข้อมูลใน Flash Drive จะถูกลบทั้งหมด</div>
+        <figure class="step-figure">
+          <img src="images/step3.jpg" alt="หน้าจอโปรแกรม Rufus" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/step3.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <!-- ===== ขั้นตอนที่ 4 ===== -->
+    <div class="step">
+      <div class="step-no">4</div>
+      <div class="step-body">
+        <h3>เข้า BIOS / Boot Menu เพื่อบูตจาก Flash Drive</h3>
+        <ol>
+          <li>เสียบ Flash Drive ที่เครื่องที่จะติดตั้ง แล้วเปิดเครื่อง</li>
+          <li>กดปุ่มเข้า Boot Menu รัวๆ ทันทีที่เปิดเครื่อง</li>
+          <li>เลือกชื่อ Flash Drive (มักมีคำว่า UEFI นำหน้า) แล้วกด Enter</li>
+        </ol>
+        <p>ปุ่มที่ใช้บ่อยตามยี่ห้อ:</p>
+        <ul>
+          <li>ASUS: <b>F8</b> หรือ <b>Esc</b> | Acer: <b>F12</b> | Lenovo: <b>F12</b></li>
+          <li>HP: <b>F9</b> หรือ <b>Esc</b> | Dell: <b>F12</b> | MSI: <b>F11</b></li>
+        </ul>
+        <div class="tip"><i class="fa-solid fa-lightbulb"></i> ถ้าไม่ขึ้นชื่อ Flash Drive ให้เข้า BIOS (กด F2 หรือ Del) แล้วปิด Fast Boot หรือเปิดโหมด UEFI</div>
+        <figure class="step-figure">
+          <img src="images/step4.jpg" alt="หน้า Boot Menu" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/step4.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <!-- ===== ขั้นตอนที่ 5 ===== -->
+    <div class="step">
+      <div class="step-no">5</div>
+      <div class="step-body">
+        <h3>เริ่มต้นตัวติดตั้ง Windows 11</h3>
+        <ol>
+          <li>เลือก Language, Time format และ Keyboard แล้วกด <b>Next</b></li>
+          <li>กด <b>Install now</b></li>
+          <li>หากมี Product Key ให้ใส่ ถ้าไม่มีให้กด <b>I don't have a product key</b></li>
+          <li>เลือกเวอร์ชันที่ต้องการ เช่น <b>Windows 11 Home</b> หรือ <b>Pro</b></li>
+          <li>ติ๊กยอมรับเงื่อนไข แล้วกด Next</li>
+        </ol>
+        <figure class="step-figure">
+          <img src="images/step5.jpg" alt="หน้าจอเริ่มติดตั้ง" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/step5.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <!-- ===== ขั้นตอนที่ 6 ===== -->
+    <div class="step">
+      <div class="step-no">6</div>
+      <div class="step-body">
+        <h3>เลือกรูปแบบการติดตั้งและแบ่งพาร์ทิชัน</h3>
+        <ol>
+          <li>เลือก <b>Custom: Install Windows only (advanced)</b></li>
+          <li>เลือกไดรฟ์ที่จะติดตั้ง ถ้าต้องการล้างเครื่อง ให้ลบพาร์ทิชันเดิมจนเหลือ <b>Unallocated Space</b></li>
+          <li>เลือก Unallocated Space แล้วกด <b>Next</b> (ระบบจะสร้างพาร์ทิชันให้เอง)</li>
+        </ol>
+        <div class="warn"><i class="fa-solid fa-triangle-exclamation"></i> การลบพาร์ทิชันจะทำให้ข้อมูลหายถาวร ตรวจสอบให้แน่ใจก่อนกดลบ</div>
+        <figure class="step-figure">
+          <img src="images/step6.jpg" alt="เลือกไดรฟ์ติดตั้ง" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/step6.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <!-- ===== ขั้นตอนที่ 7 ===== -->
+    <div class="step">
+      <div class="step-no">7</div>
+      <div class="step-body">
+        <h3>รอการติดตั้งและตั้งค่าเริ่มต้น (OOBE)</h3>
+        <ol>
+          <li>รอระบบคัดลอกไฟล์และติดตั้ง เครื่องจะรีสตาร์ทเองหลายครั้ง</li>
+          <li><b>ถอด Flash Drive ออก</b> เมื่อเครื่องรีสตาร์ทครั้งแรก (หรือปล่อยไว้ก็ได้ ระบบจะบูตจากฮาร์ดดิสก์ต่อเอง)</li>
+          <li>ตั้งค่าภูมิภาค คีย์บอร์ด และเชื่อมต่อ Wi-Fi</li>
+          <li>ตั้งชื่อเครื่อง และเข้าสู่ระบบด้วยบัญชี Microsoft หรือสร้างบัญชีในเครื่อง</li>
+          <li>ตั้งค่าความเป็นส่วนตัว แล้วรอระบบเตรียมเดสก์ท็อป</li>
+        </ol>
+        <figure class="step-figure">
+          <img src="images/step7.jpg" alt="ตั้งค่าเริ่มต้น" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/step7.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <!-- ===== ขั้นตอนที่ 8 ===== -->
+    <div class="step">
+      <div class="step-no"><i class="fa-solid fa-check"></i></div>
+      <div class="step-body">
+        <h3>ติดตั้งเสร็จสิ้น — สิ่งที่ควรทำต่อ</h3>
+        <ul>
+          <li>ไปที่ Settings &gt; Windows Update แล้วกด <b>Check for updates</b></li>
+          <li>ติดตั้งไดรเวอร์ (การ์ดจอ, เสียง, เครือข่าย) และโปรแกรมพื้นฐาน จากหน้า <b>ศูนย์ดาวน์โหลด</b></li>
+          <li>ตรวจสอบการเปิดใช้งาน (Activation) ที่ Settings &gt; System &gt; Activation</li>
+          <li>ย้ายข้อมูลที่สำรองไว้กลับเข้าเครื่อง</li>
+        </ul>
+        <figure class="step-figure">
+          <img src="images/step8.jpg" alt="หน้าเดสก์ท็อป Windows 11" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/step8.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ Windows 10 ============ -->
+  <div class="card os-panel" id="os-win10">
+
+    <div class="step">
+      <div class="step-no">1</div>
+      <div class="step-body">
+        <h3>ตรวจสอบเครื่องและเตรียมอุปกรณ์</h3>
+        <p>เครื่องที่จะติดตั้ง Windows 10 ควรมีคุณสมบัติขั้นต่ำดังนี้</p>
+        <ul>
+          <li>หน่วยประมวลผล 1 GHz ขึ้นไป</li>
+          <li>RAM อย่างน้อย 2 GB (แนะนำ 4 GB ขึ้นไป สำหรับ 64-bit)</li>
+          <li>พื้นที่เก็บข้อมูลอย่างน้อย 20 GB (64-bit)</li>
+          <li>รองรับทั้ง Legacy BIOS (MBR) และ UEFI (GPT) — ไม่บังคับ TPM 2.0 จึงลงได้กับเครื่องรุ่นเก่า</li>
+        </ul>
+        <p>อุปกรณ์ที่ต้องเตรียม: Flash Drive ขนาด 8 GB ขึ้นไป และคอมพิวเตอร์ที่ต่ออินเทอร์เน็ต</p>
+        <div class="warn"><i class="fa-solid fa-triangle-exclamation"></i> Microsoft หยุดให้การสนับสนุน Windows 10 แล้วตั้งแต่ 14 ตุลาคม 2025 (ไม่มีอัปเดตความปลอดภัยฟรีสำหรับผู้ใช้ทั่วไป) ถ้าเครื่องรองรับ แนะนำใช้ Windows 11 แทน</div>
+        <div class="warn"><i class="fa-solid fa-triangle-exclamation"></i> สำรองข้อมูลสำคัญไว้ก่อนเสมอ เพราะการติดตั้งอาจทำให้ข้อมูลในไดรฟ์ถูกลบ</div>
+        <figure class="step-figure">
+          <img src="images/w10_step1.jpg" alt="ตรวจสอบคุณสมบัติเครื่อง" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/w10_step1.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-no">2</div>
+      <div class="step-body">
+        <h3>ดาวน์โหลดไฟล์ติดตั้ง Windows 10 (ISO)</h3>
+        <ol>
+          <li>ไปที่หน้า <b>ศูนย์ดาวน์โหลด</b> แล้วกดดาวน์โหลดไฟล์ ISO ของ Windows 10</li>
+          <li>เลือกเวอร์ชัน <b>64-bit</b> (ใช้ 32-bit เฉพาะเครื่องเก่าที่ RAM ไม่เกิน 3 GB)</li>
+          <li>รอดาวน์โหลดจนเสร็จ (ไฟล์ขนาดประมาณ 4–5 GB)</li>
+        </ol>
+        <figure class="step-figure">
+          <img src="images/w10_step2.jpg" alt="ดาวน์โหลดไฟล์ ISO Windows 10" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/w10_step2.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-no">3</div>
+      <div class="step-body">
+        <h3>สร้าง Flash Drive สำหรับบูต ด้วยโปรแกรม Rufus</h3>
+        <ol>
+          <li>เสียบ Flash Drive แล้วเปิดโปรแกรม <b>Rufus</b></li>
+          <li>ที่ช่อง <b>Device</b> เลือก Flash Drive ของเรา</li>
+          <li>กดปุ่ม <b>SELECT</b> แล้วเลือกไฟล์ ISO ของ Windows 10</li>
+          <li>เครื่องใหม่ (UEFI): Partition scheme เลือก <b>GPT</b> / Target system <b>UEFI</b><br>เครื่องเก่า (Legacy BIOS): เลือก <b>MBR</b> / Target system <b>BIOS</b></li>
+          <li>กด <b>START</b> แล้วรอจนแถบสถานะขึ้นว่า READY</li>
+        </ol>
+        <div class="warn"><i class="fa-solid fa-triangle-exclamation"></i> ข้อมูลใน Flash Drive จะถูกลบทั้งหมด</div>
+        <figure class="step-figure">
+          <img src="images/w10_step3.jpg" alt="หน้าจอโปรแกรม Rufus" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/w10_step3.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-no">4</div>
+      <div class="step-body">
+        <h3>เข้า BIOS / Boot Menu เพื่อบูตจาก Flash Drive</h3>
+        <ol>
+          <li>เสียบ Flash Drive ที่เครื่องที่จะติดตั้ง แล้วเปิดเครื่อง</li>
+          <li>กดปุ่มเข้า Boot Menu รัวๆ ทันทีที่เปิดเครื่อง</li>
+          <li>เลือกชื่อ Flash Drive แล้วกด Enter</li>
+        </ol>
+        <p>ปุ่มที่ใช้บ่อยตามยี่ห้อ:</p>
+        <ul>
+          <li>ASUS: <b>F8</b> หรือ <b>Esc</b> | Acer: <b>F12</b> | Lenovo: <b>F12</b></li>
+          <li>HP: <b>F9</b> หรือ <b>Esc</b> | Dell: <b>F12</b> | MSI: <b>F11</b></li>
+        </ul>
+        <div class="tip"><i class="fa-solid fa-lightbulb"></i> ถ้าสร้าง Flash Drive แบบ MBR ให้เลือกชื่อ Flash Drive ที่ <b>ไม่มี</b> คำว่า UEFI นำหน้า</div>
+        <figure class="step-figure">
+          <img src="images/w10_step4.jpg" alt="หน้า Boot Menu" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/w10_step4.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-no">5</div>
+      <div class="step-body">
+        <h3>เริ่มต้นตัวติดตั้ง Windows 10</h3>
+        <ol>
+          <li>เลือก Language, Time format และ Keyboard แล้วกด <b>Next</b></li>
+          <li>กด <b>Install now</b></li>
+          <li>หากมี Product Key ให้ใส่ ถ้าไม่มีให้กด <b>I don't have a product key</b></li>
+          <li>เลือกเวอร์ชัน เช่น <b>Windows 10 Home</b> หรือ <b>Pro</b></li>
+          <li>ติ๊กยอมรับเงื่อนไข แล้วกด Next</li>
+        </ol>
+        <figure class="step-figure">
+          <img src="images/w10_step5.jpg" alt="หน้าจอเริ่มติดตั้ง" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/w10_step5.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-no">6</div>
+      <div class="step-body">
+        <h3>เลือกรูปแบบการติดตั้งและแบ่งพาร์ทิชัน</h3>
+        <ol>
+          <li>เลือก <b>Custom: Install Windows only (advanced)</b></li>
+          <li>เลือกไดรฟ์ที่จะติดตั้ง ถ้าต้องการล้างเครื่อง ให้ลบพาร์ทิชันเดิมจนเหลือ <b>Unallocated Space</b></li>
+          <li>เลือก Unallocated Space แล้วกด <b>Next</b></li>
+        </ol>
+        <div class="warn"><i class="fa-solid fa-triangle-exclamation"></i> การลบพาร์ทิชันจะทำให้ข้อมูลหายถาวร ตรวจสอบให้แน่ใจก่อนกดลบ</div>
+        <figure class="step-figure">
+          <img src="images/w10_step6.jpg" alt="เลือกไดรฟ์ติดตั้ง" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/w10_step6.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-no">7</div>
+      <div class="step-body">
+        <h3>รอการติดตั้งและตั้งค่าเริ่มต้น</h3>
+        <ol>
+          <li>รอระบบคัดลอกไฟล์และติดตั้ง เครื่องจะรีสตาร์ทเองหลายครั้ง</li>
+          <li>ถอด Flash Drive ออกเมื่อเครื่องรีสตาร์ทครั้งแรก</li>
+          <li>ตั้งค่าภูมิภาค คีย์บอร์ด และเชื่อมต่อ Wi-Fi</li>
+          <li>สร้างบัญชีผู้ใช้ (บัญชี Microsoft หรือบัญชีในเครื่อง) และตั้งค่าความเป็นส่วนตัว</li>
+          <li>รอระบบเตรียมเดสก์ท็อป</li>
+        </ol>
+        <figure class="step-figure">
+          <img src="images/w10_step7.jpg" alt="ตั้งค่าเริ่มต้น" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/w10_step7.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-no"><i class="fa-solid fa-check"></i></div>
+      <div class="step-body">
+        <h3>ติดตั้งเสร็จสิ้น — สิ่งที่ควรทำต่อ</h3>
+        <ul>
+          <li>ไปที่ Settings &gt; Update &amp; Security &gt; Windows Update แล้วกด <b>Check for updates</b></li>
+          <li>ติดตั้งไดรเวอร์ (การ์ดจอ, เสียง, เครือข่าย) และโปรแกรมพื้นฐาน จากหน้า <b>ศูนย์ดาวน์โหลด</b></li>
+          <li>ตรวจสอบการเปิดใช้งาน (Activation) ที่ Settings &gt; Update &amp; Security &gt; Activation</li>
+          <li>ย้ายข้อมูลที่สำรองไว้กลับเข้าเครื่อง</li>
+        </ul>
+        <figure class="step-figure">
+          <img src="images/w10_step8.jpg" alt="หน้าเดสก์ท็อป Windows 10" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/w10_step8.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ Windows Custom ============ -->
+  <div class="card os-panel" id="os-custom">
+
+    <div class="step">
+      <div class="step-no">1</div>
+      <div class="step-body">
+        <h3>ทำความเข้าใจ Windows Custom ก่อนใช้งาน</h3>
+        <p><b>Windows Custom</b> คือไฟล์ ISO ที่มีผู้อื่นนำ Windows มาดัดแปลง เช่น ตัดโปรแกรมที่ไม่จำเป็นออก ลดขนาด ใส่โปรแกรมหรือไดรเวอร์มาให้ จึงเบาและลงเร็วกว่า เหมาะกับเครื่องสเปกต่ำ</p>
+        <ul>
+          <li>ข้อดี: ขนาดเล็ก ใช้ RAM/พื้นที่น้อย ติดตั้งเร็ว มักไม่ต้องตั้งค่าซับซ้อน</li>
+          <li>ข้อเสีย: ไม่ใช่ไฟล์ทางการจาก Microsoft อาจขาดฟีเจอร์ อัปเดตไม่ได้ หรือมีมัลแวร์แฝง</li>
+        </ul>
+        <div class="warn"><i class="fa-solid fa-triangle-exclamation"></i> เลือกใช้เฉพาะไฟล์จากแหล่งที่น่าเชื่อถือ และไม่ควรใช้กับเครื่องที่เก็บข้อมูลสำคัญ/ธนาคาร ควรสำรองข้อมูลก่อนเสมอ</div>
+        <div class="tip"><i class="fa-solid fa-lightbulb"></i> ถ้าไม่แน่ใจ ลองติดตั้งในเครื่องจำลอง (เช่น VirtualBox) ก่อนลงเครื่องจริง</div>
+        <figure class="step-figure">
+          <img src="images/cu_step1.jpg" alt="ข้อมูล Windows Custom" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/cu_step1.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-no">2</div>
+      <div class="step-body">
+        <h3>ดาวน์โหลดไฟล์ ISO Windows Custom</h3>
+        <ol>
+          <li>ไปที่หน้า <b>ศูนย์ดาวน์โหลด</b> แล้วกดดาวน์โหลดไฟล์ ISO ของ Windows Custom</li>
+          <li>ตรวจสอบสเปกที่ผู้ทำไฟล์ระบุไว้ว่าตรงกับเครื่อง (32/64-bit, UEFI/Legacy)</li>
+          <li>ถ้ามีค่า <b>SHA-256</b> ให้ตรวจสอบว่าตรงกับไฟล์ที่โหลดมา (PowerShell: <code>Get-FileHash ชื่อไฟล์.iso</code>)</li>
+        </ol>
+        <figure class="step-figure">
+          <img src="images/cu_step2.jpg" alt="ดาวน์โหลดไฟล์ ISO Windows Custom" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/cu_step2.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-no">3</div>
+      <div class="step-body">
+        <h3>สแกนไฟล์และสร้าง Flash Drive ด้วย Rufus</h3>
+        <ol>
+          <li>สแกนไฟล์ ISO ด้วยโปรแกรมป้องกันไวรัส หรืออัปโหลดตรวจที่ VirusTotal ก่อน</li>
+          <li>เสียบ Flash Drive แล้วเปิด <b>Rufus</b> เลือก Device และกด <b>SELECT</b> เลือกไฟล์ ISO</li>
+          <li>เลือก Partition scheme ให้ตรงกับเครื่อง (<b>GPT/UEFI</b> หรือ <b>MBR/BIOS</b>) แล้วกด <b>START</b></li>
+        </ol>
+        <div class="warn"><i class="fa-solid fa-triangle-exclamation"></i> ข้อมูลใน Flash Drive จะถูกลบทั้งหมด</div>
+        <figure class="step-figure">
+          <img src="images/cu_step3.jpg" alt="หน้าจอโปรแกรม Rufus" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/cu_step3.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-no">4</div>
+      <div class="step-body">
+        <h3>บูตจาก Flash Drive</h3>
+        <ol>
+          <li>เสียบ Flash Drive ที่เครื่องที่จะติดตั้ง แล้วเปิดเครื่อง</li>
+          <li>กดปุ่ม Boot Menu รัวๆ (ASUS: F8/Esc | Acer, Lenovo, Dell: F12 | HP: F9/Esc | MSI: F11)</li>
+          <li>เลือกชื่อ Flash Drive แล้วกด Enter</li>
+        </ol>
+        <figure class="step-figure">
+          <img src="images/cu_step4.jpg" alt="หน้า Boot Menu" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/cu_step4.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-no">5</div>
+      <div class="step-body">
+        <h3>ติดตั้งตัวระบบ</h3>
+        <ol>
+          <li>เลือกภาษาและคีย์บอร์ด แล้วกด <b>Next</b> → <b>Install now</b></li>
+          <li>ISO แบบ Custom มักไม่ถามคีย์ หรือกด <b>I don't have a product key</b> ได้เลย</li>
+          <li>เลือก <b>Custom: Install Windows only (advanced)</b></li>
+          <li>ลบพาร์ทิชันเดิมจนเหลือ <b>Unallocated Space</b> แล้วกด Next</li>
+        </ol>
+        <div class="warn"><i class="fa-solid fa-triangle-exclamation"></i> การลบพาร์ทิชันจะทำให้ข้อมูลหายถาวร</div>
+        <figure class="step-figure">
+          <img src="images/cu_step5.jpg" alt="หน้าจอติดตั้ง" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/cu_step5.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-no">6</div>
+      <div class="step-body">
+        <h3>รอการติดตั้งและตั้งค่าเริ่มต้น</h3>
+        <ol>
+          <li>รอระบบติดตั้ง เครื่องจะรีสตาร์ทเองหลายครั้ง และถอด Flash Drive ออกเมื่อรีสตาร์ทครั้งแรก</li>
+          <li>บาง ISO จะข้ามขั้นตอนตั้งค่าและเข้าเดสก์ท็อปทันที ส่วน ISO ที่มีหน้าตั้งค่า ให้เลือกภูมิภาค คีย์บอร์ด และสร้างบัญชีในเครื่อง</li>
+        </ol>
+        <figure class="step-figure">
+          <img src="images/cu_step6.jpg" alt="ตั้งค่าเริ่มต้น" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/cu_step6.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-no"><i class="fa-solid fa-check"></i></div>
+      <div class="step-body">
+        <h3>ติดตั้งเสร็จสิ้น — ตรวจสอบหลังติดตั้ง</h3>
+        <ul>
+          <li>ตรวจสอบว่า Windows Defender / ไฟร์วอลล์ยังเปิดอยู่ และสแกนเครื่องหนึ่งรอบ</li>
+          <li>ติดตั้งไดรเวอร์ (การ์ดจอ, เสียง, เครือข่าย) จากเว็บผู้ผลิตหรือหน้า <b>ศูนย์ดาวน์โหลด</b></li>
+          <li>ตรวจสอบว่า Windows Update ใช้งานได้ (บาง Custom ตัดออก ต้องหาวิธีอัปเดตเอง)</li>
+          <li>ติดตั้งโปรแกรมที่ถูกตัดออก เช่น Microsoft Store หรือ Defender ถ้าจำเป็น</li>
+          <li>ย้ายข้อมูลที่สำรองไว้กลับเข้าเครื่อง</li>
+        </ul>
+        <figure class="step-figure">
+          <img src="images/cu_step7.jpg" alt="หน้าเดสก์ท็อป Windows Custom" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/cu_step7.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card os-panel" id="os-flash">
+
+    <div class="step">
+      <div class="step-no">1</div>
+      <div class="step-body">
+        <!-- [แก้ไข] หัวข้อขั้นตอน -->
+        <h3>วิธีการลงไฟล์Flash Drive สำหรับลงWindows</h3>
+        <!-- [แก้ไข] คำอธิบายสั้นๆ ของขั้นตอนนี้ -->
+        <p>โหลดแอปRufus และ โหลดไฟล์ ISO ของ Windowsที่คุณต้องการ</p>
+        <ol>
+          <!-- [แก้ไข] เพิ่ม/ลบข้อได้ตามต้องการ -->
+          <li>สิ่งที่ต้องจำใช้ </li>
+          <li>1. Flash Drive</li>
+          <li>2.แอป Rufus</li>
+          <li>3.ไฟล์ ISOหรือไฟล์Windowsนั้นเอง </li>
+        </ol>
+        <div class="warn"><i class="fa-solid fa-triangle-exclamation"></i> ข้อมูลใน Flash Drive จะถูกลบทั้งหมด</div>
+       
+        
+        <a class="btn" href="https://youtu.be/-KkXy0sTBBw?si=U3zijtl6R_t3mXk9" target="_blank" rel="noopener">
+  <i class="fa-solid fa-link"></i> กดเพิ่อไปยังคลิปสอนดาวโหลด
+</a>
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/-KkXy0sTBBw?si=dNr_FdRziWHyo2bw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <div class="tip"><i class="fa-solid fa-lightbulb"></i> หากไม่สามารถดูคลิปที่shows บนเว็บไซต์ได้ควรคลิกเพื่อเปิดบนyoutube</div>
+          </div>
+        <p class="video-caption">[ใส่คำบรรยายใต้วิดีโอ เช่น: วิดีโอสาธิตการเขียนไฟล์ลง Flash Drive]</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ Windows Custom 2 (แก้ชื่อ/ขั้นตอนให้ตรงกับ Custom ตัวที่ 2 ได้เลย) ============ -->
+  <div class="card os-panel" id="os-custom2">
+
+    <div class="step">
+      <div class="step-no">1</div>
+      <div class="step-body">
+        <h3>ทำความเข้าใจ Windows Custom ก่อนใช้งาน</h3>
+        <p><b>Windows Custom</b> คือไฟล์ ISO ที่มีผู้อื่นนำ Windows มาดัดแปลง เช่น ตัดโปรแกรมที่ไม่จำเป็นออก ลดขนาด ใส่โปรแกรมหรือไดรเวอร์มาให้ จึงเบาและลงเร็วกว่า เหมาะกับเครื่องสเปกต่ำ</p>
+        <ul>
+          <li>ข้อดี: ขนาดเล็ก ใช้ RAM/พื้นที่น้อย ติดตั้งเร็ว มักไม่ต้องตั้งค่าซับซ้อน</li>
+          <li>ข้อเสีย: ไม่ใช่ไฟล์ทางการจาก Microsoft อาจขาดฟีเจอร์ อัปเดตไม่ได้ หรือมีมัลแวร์แฝง</li>
+        </ul>
+        <div class="warn"><i class="fa-solid fa-triangle-exclamation"></i> เลือกใช้เฉพาะไฟล์จากแหล่งที่น่าเชื่อถือ และไม่ควรใช้กับเครื่องที่เก็บข้อมูลสำคัญ/ธนาคาร ควรสำรองข้อมูลก่อนเสมอ</div>
+        <div class="tip"><i class="fa-solid fa-lightbulb"></i> ถ้าไม่แน่ใจ ลองติดตั้งในเครื่องจำลอง (เช่น VirtualBox) ก่อนลงเครื่องจริง</div>
+        <figure class="step-figure">
+          <img src="images/cu2_step1.jpg" alt="ข้อมูล Windows Custom" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/cu2_step1.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-no">2</div>
+      <div class="step-body">
+        <h3>ดาวน์โหลดไฟล์ ISO Windows Custom</h3>
+        <ol>
+          <li>ไปที่หน้า <b>ศูนย์ดาวน์โหลด</b> แล้วกดดาวน์โหลดไฟล์ ISO ของ Windows Custom</li>
+          <li>ตรวจสอบสเปกที่ผู้ทำไฟล์ระบุไว้ว่าตรงกับเครื่อง (32/64-bit, UEFI/Legacy)</li>
+          <li>ถ้ามีค่า <b>SHA-256</b> ให้ตรวจสอบว่าตรงกับไฟล์ที่โหลดมา (PowerShell: <code>Get-FileHash ชื่อไฟล์.iso</code>)</li>
+        </ol>
+        <figure class="step-figure">
+          <img src="images/cu2_step2.jpg" alt="ดาวน์โหลดไฟล์ ISO Windows Custom" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/cu2_step2.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-no">3</div>
+      <div class="step-body">
+        <h3>สแกนไฟล์และสร้าง Flash Drive ด้วย Rufus</h3>
+        <ol>
+          <li>สแกนไฟล์ ISO ด้วยโปรแกรมป้องกันไวรัส หรืออัปโหลดตรวจที่ VirusTotal ก่อน</li>
+          <li>เสียบ Flash Drive แล้วเปิด <b>Rufus</b> เลือก Device และกด <b>SELECT</b> เลือกไฟล์ ISO</li>
+          <li>เลือก Partition scheme ให้ตรงกับเครื่อง (<b>GPT/UEFI</b> หรือ <b>MBR/BIOS</b>) แล้วกด <b>START</b></li>
+        </ol>
+        <div class="warn"><i class="fa-solid fa-triangle-exclamation"></i> ข้อมูลใน Flash Drive จะถูกลบทั้งหมด</div>
+        <figure class="step-figure">
+          <img src="images/cu2_step3.jpg" alt="หน้าจอโปรแกรม Rufus" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/cu2_step3.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-no">4</div>
+      <div class="step-body">
+        <h3>บูตจาก Flash Drive</h3>
+        <ol>
+          <li>เสียบ Flash Drive ที่เครื่องที่จะติดตั้ง แล้วเปิดเครื่อง</li>
+          <li>กดปุ่ม Boot Menu รัวๆ (ASUS: F8/Esc | Acer, Lenovo, Dell: F12 | HP: F9/Esc | MSI: F11)</li>
+          <li>เลือกชื่อ Flash Drive แล้วกด Enter</li>
+        </ol>
+        <figure class="step-figure">
+          <img src="images/cu2_step4.jpg" alt="หน้า Boot Menu" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/cu2_step4.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-no">5</div>
+      <div class="step-body">
+        <h3>ติดตั้งตัวระบบ</h3>
+        <ol>
+          <li>เลือกภาษาและคีย์บอร์ด แล้วกด <b>Next</b> → <b>Install now</b></li>
+          <li>ISO แบบ Custom มักไม่ถามคีย์ หรือกด <b>I don't have a product key</b> ได้เลย</li>
+          <li>เลือก <b>Custom: Install Windows only (advanced)</b></li>
+          <li>ลบพาร์ทิชันเดิมจนเหลือ <b>Unallocated Space</b> แล้วกด Next</li>
+        </ol>
+        <div class="warn"><i class="fa-solid fa-triangle-exclamation"></i> การลบพาร์ทิชันจะทำให้ข้อมูลหายถาวร</div>
+        <figure class="step-figure">
+          <img src="images/cu2_step5.jpg" alt="หน้าจอติดตั้ง" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/cu2_step5.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-no">6</div>
+      <div class="step-body">
+        <h3>รอการติดตั้งและตั้งค่าเริ่มต้น</h3>
+        <ol>
+          <li>รอระบบติดตั้ง เครื่องจะรีสตาร์ทเองหลายครั้ง และถอด Flash Drive ออกเมื่อรีสตาร์ทครั้งแรก</li>
+          <li>บาง ISO จะข้ามขั้นตอนตั้งค่าและเข้าเดสก์ท็อปทันที ส่วน ISO ที่มีหน้าตั้งค่า ให้เลือกภูมิภาค คีย์บอร์ด และสร้างบัญชีในเครื่อง</li>
+        </ol>
+        <figure class="step-figure">
+          <img src="images/cu2_step6.jpg" alt="ตั้งค่าเริ่มต้น" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/cu2_step6.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-no"><i class="fa-solid fa-check"></i></div>
+      <div class="step-body">
+        <h3>ติดตั้งเสร็จสิ้น — ตรวจสอบหลังติดตั้ง</h3>
+        <ul>
+          <li>ตรวจสอบว่า Windows Defender / ไฟร์วอลล์ยังเปิดอยู่ และสแกนเครื่องหนึ่งรอบ</li>
+          <li>ติดตั้งไดรเวอร์ (การ์ดจอ, เสียง, เครือข่าย) จากเว็บผู้ผลิตหรือหน้า <b>ศูนย์ดาวน์โหลด</b></li>
+          <li>ตรวจสอบว่า Windows Update ใช้งานได้ (บาง Custom ตัดออก ต้องหาวิธีอัปเดตเอง)</li>
+          <li>ติดตั้งโปรแกรมที่ถูกตัดออก เช่น Microsoft Store หรือ Defender ถ้าจำเป็น</li>
+          <li>ย้ายข้อมูลที่สำรองไว้กลับเข้าเครื่อง</li>
+        </ul>
+        <figure class="step-figure">
+          <img src="images/cu2_step7.jpg" alt="หน้าเดสก์ท็อป Windows Custom" onerror="this.parentElement.classList.add('empty')">
+          <div class="placeholder"><i class="fa-regular fa-image"></i>ใส่รูปภาพที่นี่<br>(images/cu2_step7.jpg)</div>
+        </figure>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ============================================================
+     หน้าที่ 3: ศูนย์ดาวน์โหลด (DOWNLOADS)
+     ------------------------------------------------------------
+     วิธีเปลี่ยนลิงก์ดาวน์โหลด:
+       ค้นหาคำว่า "เปลี่ยนลิงก์ดาวน์โหลดตรงนี้" แล้วแก้ข้อความหลัง href="..."
+       เป็นลิงก์จริงของคุณ (ลิงก์ต้องขึ้นต้นด้วย https://)
+     อยากเพิ่มการ์ดใหม่: คัดลอกบล็อก <div class="card dl-card">...</div> ทั้งก้อน
+     ============================================================ -->
+<section class="page" id="download">
+  <h2 class="page-title"><i class="fa-solid fa-download"></i>ศูนย์ดาวน์โหลด</h2>
+  <p class="page-sub">รวมไฟล์และโปรแกรมที่จำเป็นสำหรับการติดตั้ง Windows </p>
+
+  <div class="dl-grid">
+
+    <!-- ===== การ์ดที่ 1: ไฟล์ติดตั้ง Windows  (ISO) ===== -->
+    <div class="card dl-card">
+      <div class="ico"><i class="fa-brands fa-windows"></i></div>
+      <h3>ไฟล์ติดตั้ง Windows 11  (ISO)</h3>
+      <p>ไฟล์ติดตั้งระบบปฏิบัติการ Windows  สำหรับนำไปเขียนลง Flash Drive</p>
+      <div class="dl-meta">
+        <!-- [แก้ไข] ขนาดไฟล์ / เวอร์ชัน -->
+        <span><i class="fa-solid fa-hard-drive"></i> ~5.5 GB</span>
+        <span><i class="fa-solid fa-tag"></i> 64-bit</span>
+      </div>
+      <a class="btn" href="https://drive.google.com/drive/folders/1xiXVbXaJ8W8DTPUh-T500msRVhckeBge?usp=drive_link" target="_blank" rel="noopener"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a>
+    </div>
+
+    <!-- ===== ไฟล์ ISO Windows 10 (เปลี่ยนลิงก์ href ได้) ===== -->
+    <div class="card dl-card">
+      <div class="ico"><i class="fa-brands fa-windows"></i></div>
+      <h3>ไฟล์ติดตั้ง Windows 10 (ISO)</h3>
+      <p>ไฟล์ติดตั้ง Windows 10 สำหรับนำไปเขียนลง Flash Drive</p>
+      <div class="dl-meta">
+        <span><i class="fa-solid fa-hard-drive"></i> ~4.5 GB</span>
+        <span><i class="fa-solid fa-tag"></i> 64-bit</span>
+      </div>
+      <a class="btn" href="https://drive.google.com/drive/folders/1J6VnyFSz4pW5URSTSBUqqzp13Gy488Ju?usp=drive_link" target="_blank" rel="noopener"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a>
+    </div>
+
+    <!-- ===== ไฟล์ ISO Windows Custom (เปลี่ยนลิงก์ href ได้) ===== -->
+    <div class="card dl-card">
+      <div class="ico"><i class="fa-solid fa-sliders"></i></div>
+      <h3>ไฟล์ติดตั้ง Windows kernel (ISO)</h3>
+      <p>Windows ที่ปรับแต่งแล้ว เหมาะกับเครื่องสเปกต่ำ (ควรสแกนไวรัสก่อนใช้งาน)</p>
+      <div class="dl-meta">
+        <span><i class="fa-solid fa-hard-drive"></i> ตามไฟล์</span>
+        <span><i class="fa-solid fa-tag"></i> Custom</span>
+      </div>
+      <a class="btn" href="https://drive.google.com/drive/folders/1eZZ7oKZsPh57f5b9Vu2hY8RTf5KBr5IR?usp=drive_link" target="_blank" rel="noopener"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a>
+    </div>
+
+    <!-- ===== ไฟล์ ISO Windows Custom 2 (เปลี่ยนลิงก์ href ได้) ===== -->
+    <div class="card dl-card">
+      <div class="ico"><i class="fa-solid fa-sliders"></i></div>
+      <h3>ไฟล์ติดตั้ง  Windows GhostSpectre (ISO)</h3>
+      <p>Windows ที่ปรับแต่งแล้ว เหมาะกับเครื่องสเปกต่ำ (ควรสแกนไวรัสก่อนใช้งาน)</p>
+      <div class="dl-meta">
+        <span><i class="fa-solid fa-hard-drive"></i> ตามไฟล์</span>
+        <span><i class="fa-solid fa-tag"></i> Custom</span>
+      </div>
+      <a class="btn" href="https://drive.google.com/drive/folders/1YU3w6Y1MYDZPEtMStVt_1sNlEa5jvN48?usp=drive_link" target="_blank" rel="noopener"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a>
+    </div>
+
+    <!-- ===== การ์ดที่ 2: โปรแกรม Rufus ===== -->
+    <div class="card dl-card">
+      <div class="ico"><i class="fa-brands fa-usb"></i></div>
+      <h3>โปรแกรม Rufus</h3>
+      <p>โปรแกรมสำหรับสร้าง Flash Drive ที่บูตได้ (Bootable USB) ใช้งานง่าย ไม่ต้องติดตั้ง          (แนะนำโหลดตัวบนสุดหรือ rufus-4.16.exe หรือ โหลดต้ว rufus- รุ่นล่าสุด .exe)</p>
+      <div class="dl-meta">
+        <span><i class="fa-solid fa-hard-drive"></i> ~1.5 MB</span>
+        <span><i class="fa-solid fa-tag"></i> Portable</span>
+      </div>
+      <a class="btn" href="https://rufus.ie/th/" target="_blank" rel="noopener"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a>
+    </div>
+
+    <!-- ===== การ์ดที่ 3: ไดรเวอร์พื้นฐาน ===== -->
+    <div class="card dl-card">
+      <div class="ico"><i class="fa-solid fa-microchip"></i></div>
+      <h3>ไดรเวอร์พื้นฐาน</h3>
+      <p>ชุดไดรเวอร์สำหรับการ์ดจอ เสียง และเครือข่าย หลังติดตั้ง Windows เสร็จ</p>
+      <div class="dl-meta">
+        <span><i class="fa-solid fa-hard-drive"></i> ตามผู้ผลิต</span>
+        <span><i class="fa-solid fa-tag"></i> ล่าสุด</span>
+      </div>
+      <!-- เปลี่ยนลิงก์ดาวน์โหลดตรงนี้ -->
+      <a class="btn" href="https://example.com" target="_blank" rel="noopener"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a>
+    </div>
+
+    <!-- ===== การ์ดที่ 4: โปรแกรมจำเป็นหลังลงวินโดวส์ ===== -->
+    <div class="card dl-card">
+      <div class="ico"><i class="fa-solid fa-box-open"></i></div>
+      <h3>โปรแกรมจำเป็นหลังลง Windows</h3>
+      <p>รวมโปรแกรมพื้นฐาน เช่น เบราว์เซอร์ โปรแกรมแตกไฟล์ โปรแกรมอ่าน PDF และ Office</p>
+      <div class="dl-meta">
+        <span><i class="fa-solid fa-hard-drive"></i> ~500 MB</span>
+        <span><i class="fa-solid fa-tag"></i> ชุดรวม</span>
+      </div>
+      <!-- เปลี่ยนลิงก์ดาวน์โหลดตรงนี้ -->
+      <a class="btn" href="https://example.com" target="_blank" rel="noopener"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     หน้าที่ 4: ปัญหาที่พบบ่อยและการแก้ไข (TROUBLESHOOTING)
+     ------------------------------------------------------------
+     อยากเพิ่มปัญหาใหม่: คัดลอกบล็อก <div class="acc">...</div> ทั้งก้อน
+     แล้วแก้หัวข้อ (ในปุ่ม acc-head) และเนื้อหา (ใน acc-body)
+     ============================================================ -->
+<section class="page" id="trouble">
+  <h2 class="page-title"><i class="fa-solid fa-screwdriver-wrench"></i>ปัญหาที่พบบ่อยและการแก้ไข</h2>
+  <p class="page-sub">คลิกที่หัวข้อเพื่อดูวิธีแก้ไข</p>
+
+  <!-- ปัญหาที่ 1 -->
+  <div class="acc open">
+    <button class="acc-head"><i class="fa-solid fa-hard-drive lead"></i>ไม่พบไดรฟ์ตอนเลือกที่ติดตั้ง (No drives found)<i class="fa-solid fa-chevron-down arrow"></i></button>
+    <div class="acc-body">
+      <p>สาเหตุ: ตัวติดตั้งไม่มีไดรเวอร์สำหรับควบคุมฮาร์ดดิสก์/SSD (มักเป็นระบบ Intel RST/VMD)</p>
+      <ol>
+        <li>เข้า BIOS แล้วเปลี่ยนโหมด SATA จาก <code>RAID / Intel RST</code> เป็น <code>AHCI</code></li>
+        <li>หรือดาวน์โหลดไดรเวอร์ Intel RST/VMD จากเว็บผู้ผลิต แตกไฟล์ใส่ Flash Drive</li>
+        <li>กด <b>Load driver</b> ที่หน้าเลือกไดรฟ์ แล้วเลือกไดรเวอร์จาก Flash Drive</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ปัญหาที่ 2 -->
+  <div class="acc">
+    <button class="acc-head"><i class="fa-solid fa-shield-halved lead"></i>เครื่องนี้ไม่สามารถใช้งาน Windows 11 ได้ (TPM 2.0)<i class="fa-solid fa-chevron-down arrow"></i></button>
+    <div class="acc-body">
+      <p>สาเหตุ: TPM 2.0 หรือ Secure Boot ยังไม่ได้เปิดใช้งานใน BIOS</p>
+      <ol>
+        <li>กด <code>Win + R</code> พิมพ์ <code>tpm.msc</code> เพื่อตรวจสอบว่ามี TPM หรือไม่</li>
+        <li>เข้า BIOS แล้วเปิด <b>TPM / PTT (Intel)</b> หรือ <b>fTPM (AMD)</b> ให้เป็น Enabled</li>
+        <li>เปิด <b>Secure Boot</b> และตั้งโหมดบูตเป็น UEFI</li>
+        <li>ถ้าเครื่องไม่มี TPM จริงๆ ให้ใช้ตัวเลือก Rufus ที่ปิดการตรวจสอบ TPM/Secure Boot (ผลต่ออัปเดตในอนาคตอาจแตกต่างไป)</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ปัญหาที่ 3 -->
+  <div class="acc">
+    <button class="acc-head"><i class="fa-brands fa-usb lead"></i>เครื่องไม่บูตจาก Flash Drive<i class="fa-solid fa-chevron-down arrow"></i></button>
+    <div class="acc-body">
+      <ul>
+        <li>ลองเปลี่ยนพอร์ต USB (ใช้พอร์ตด้านหลังเครื่องสำหรับเดสก์ท็อป)</li>
+        <li>ตรวจสอบว่าสร้าง Flash Drive ด้วยรูปแบบ <b>GPT + UEFI</b></li>
+        <li>เข้า BIOS ปิด <b>Fast Boot</b> และตรวจสอบลำดับการบูต (Boot Priority)</li>
+        <li>ลองสร้าง Flash Drive ใหม่ หรือเปลี่ยน Flash Drive ลูกอื่น</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ปัญหาที่ 4 -->
+  <div class="acc">
+    <button class="acc-head"><i class="fa-solid fa-wifi lead"></i>ไม่มีอินเทอร์เน็ตตอนตั้งค่าเริ่มต้น (OOBE)<i class="fa-solid fa-chevron-down arrow"></i></button>
+    <div class="acc-body">
+      <ol>
+        <li>กด <code>Shift + F10</code> เพื่อเปิดหน้าต่างคำสั่ง</li>
+        <li>พิมพ์ <code>oobe\bypassnro</code> แล้วกด Enter เครื่องจะรีสตาร์ท</li>
+        <li>เมื่อเข้าหน้าเลือกเครือข่ายอีกครั้ง จะมีตัวเลือก <b>I don't have internet</b> เพื่อสร้างบัญชีในเครื่องได้</li>
+      </ol>
+      <p>หมายเหตุ: วิธีนี้อาจเปลี่ยนแปลงตามเวอร์ชันของ Windows 11</p>
+    </div>
+  </div>
+
+  <!-- ปัญหาที่ 5 -->
+  <div class="acc">
+    <button class="acc-head"><i class="fa-solid fa-rotate lead"></i>ติดตั้งค้างหรือรีสตาร์ทวนซ้ำ<i class="fa-solid fa-chevron-down arrow"></i></button>
+    <div class="acc-body">
+      <ul>
+        <li>ถอด Flash Drive และอุปกรณ์ USB อื่นออก แล้วรีสตาร์ท</li>
+        <li>ตรวจสอบว่าไฟล์ ISO ดาวน์โหลดสมบูรณ์ (ลองดาวน์โหลดใหม่)</li>
+        <li>ลบพาร์ทิชันเดิมทั้งหมดแล้วติดตั้งใหม่ตั้งแต่ต้น</li>
+        <li>ตรวจสอบสุขภาพ SSD/HDD ว่ายังใช้งานได้ปกติ</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <!-- [แก้ไข] ข้อความท้ายเว็บ / ปีการศึกษา -->
+  © 2569 โครงงานวิชา IS — คู่มือติดตั้ง WindowsและWindows os ต่างๆ ด้วยตนเอง
+</footer>
+
+
+<script>
+/* ============================================================
+   ส่วนที่ 3: JavaScript ควบคุมการสลับหน้า
+   ------------------------------------------------------------
+   ปกติไม่ต้องแก้ไขส่วนนี้ ทำหน้าที่:
+   1) สลับหน้าเมื่อคลิกไอคอนเมนู โดยไม่โหลดเว็บใหม่
+   2) เปิด-ปิดกล่องคำตอบในหน้าแก้ปัญหา
+   ============================================================ */
+
+// ฟังก์ชันสลับหน้า: ใช้งานโดย showPage('home'), showPage('install'), showPage('download'), showPage('trouble')
+function showPage(pageId) {
+  // ซ่อนทุกหน้า
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  // แสดงเฉพาะหน้าที่เลือก
+  const target = document.getElementById(pageId);
+  if (!target) return;
+  target.classList.add('active');
+
+  // ไฮไลต์ปุ่มเมนูที่ตรงกับหน้านี้
+  document.querySelectorAll('.nav button').forEach(b => {
+    b.classList.toggle('active', b.dataset.page === pageId);
+  });
+
+  // เลื่อนกลับขึ้นบนสุด และจำหน้าไว้ที่ URL (รีเฟรชแล้วยังอยู่หน้าเดิม)
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  history.replaceState(null, '', '#' + pageId);
+}
+
+// ผูกการคลิกกับปุ่มเมนูไอคอนทุกปุ่ม
+document.querySelectorAll('.nav button').forEach(btn => {
+  btn.addEventListener('click', () => showPage(btn.dataset.page));
+});
+
+// กล่องคำตอบ (Accordion) หน้าแก้ปัญหา: คลิกหัวข้อเพื่อเปิด/ปิด
+document.querySelectorAll('.acc-head').forEach(head => {
+  head.addEventListener('click', () => head.parentElement.classList.toggle('open'));
+});
+
+
+// สลับแท็บเลือกเวอร์ชัน Windows ในหน้าขั้นตอนติดตั้ง
+const osTitles = { win11: 'ขั้นตอนการติดตั้ง Windows 11', win10: 'ขั้นตอนการติดตั้ง Windows 10', custom: 'ขั้นตอนการติดตั้ง Windows Custom 1', custom2: 'ขั้นตอนการติดตั้ง Windows Custom 2', flash: 'วิธีลงไฟล์ Flash Drive' };
+document.querySelectorAll('.os-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const os = tab.dataset.os;
+    document.querySelectorAll('.os-tab').forEach(t => t.classList.toggle('active', t === tab));
+    document.querySelectorAll('.os-panel').forEach(p => p.classList.toggle('active', p.id === 'os-' + os));
+    document.getElementById('install-title').textContent = osTitles[os];
+  });
+});
+
+// เมื่อเปิดเว็บ: ถ้า URL มี #install เป็นต้น ให้เปิดหน้านั้นเลย
+const startPage = location.hash.replace('#', '');
+if (startPage && document.getElementById(startPage)) showPage(startPage);
+</script>
+
+</body>
+</html>
