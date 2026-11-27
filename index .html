@@ -4,39 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- ============================================================
-     [แก้ไข] ชื่อที่แสดงบนแท็บของเบราว์เซอร์
-     ============================================================ -->
-<title>คู่มือและขั้นตอนการติดตั้ง Windows  ด้วยตนเอง
-</title>
+<title>คู่มือและขั้นตอนการติดตั้ง Windows ด้วยตนเอง</title>
 
-<!-- ฟอนต์ Prompt จาก Google Fonts (ต้องต่ออินเทอร์เน็ตตอนเปิดเว็บ)
-     ถ้าอยากเปลี่ยนเป็น Kanit ให้แก้ทั้งลิงก์ด้านล่าง และแก้ font-family ในส่วน CSS (ค้นหาคำว่า "Prompt") -->
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-<!-- ไอคอน FontAwesome (ค้นหาไอคอนอื่นได้ที่ https://fontawesome.com/search?o=r&m=free) -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <style>
-/* ============================================================
-   ส่วนที่ 1: CSS ตกแต่งหน้าตาเว็บ
-   ------------------------------------------------------------
-   [แก้ไข] เปลี่ยนสีของทั้งเว็บได้ที่ตัวแปรด้านล่างนี้ที่เดียว
-   ============================================================ */
+
 :root {
-  --blue:        #0067c0;   /* สีฟ้าหลัก (สไตล์ Windows 11) */
-  --blue-dark:   #004f93;   /* สีฟ้าเข้ม (ตอนเอาเมาส์ชี้) */
-  --blue-light:  #e8f2fc;   /* สีฟ้าอ่อน (พื้นหลังไอคอน/กล่อง) */
-  --dark:        #202020;   /* สีเทาเข้ม (ตัวหนังสือหลัก) */
-  --gray:        #605e5c;   /* สีเทา (ตัวหนังสือรอง) */
-  --bg:          #f3f6fb;   /* สีพื้นหลังเว็บ */
+  --blue:        #0067c0;   
+  --blue-dark:   #004f93;   
+  --blue-light:  #e8f2fc;   
+  --dark:        #202020;   
+  --gray:        #605e5c;   
+  --bg:          #f3f6fb;   
   --white:       #ffffff;
   --border:      #e1e6ee;
   --warn-bg:     #fff6e5;
   --warn:        #b26a00;
-  --radius:      16px;      /* ความโค้งมนของการ์ด */
+  --radius:      16px;     
   --shadow:      0 4px 18px rgba(0, 40, 90, .08);
 }
 
@@ -50,7 +40,6 @@ body {
   min-height: 100vh;
 }
 
-/* ---------- แถบด้านบน (Header) + เมนูไอคอน ---------- */
 .topbar {
   position: sticky; top: 0; z-index: 50;
   background: rgba(255,255,255,.85);
@@ -77,7 +66,7 @@ body {
 .nav button:hover { background: var(--blue-light); color: var(--blue); }
 .nav button.active { background: var(--blue); color: #ffffff; }
 
-/* ---------- พื้นที่เนื้อหา ---------- */
+
 main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 90px; }
 
 /* หน้าต่างๆ: ซ่อนไว้ทั้งหมด แล้วโชว์เฉพาะหน้าที่มีคลาส active */
@@ -95,7 +84,6 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 90px; }
   padding: 26px;
 }
 
-/* ---------- หน้าแรก (Home) ---------- */
 .hero {
   background: linear-gradient(135deg, #0067c0 0%, #2b9bff 100%);
   color: #fff; border-radius: 22px; padding: 44px 34px;
@@ -120,7 +108,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 90px; }
 .member:last-child { border-bottom: none; }
 .member i { color: var(--blue); width: 22px; text-align: center; }
 
-/* การ์ดเมนูลัดในหน้าแรก */
+
 .menu-card {
   cursor: pointer; text-align: center; transition: .25s;
 }
@@ -132,7 +120,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 90px; }
 }
 .menu-card p { color: var(--gray); font-size: .9rem; }
 
-/* ---------- ปุ่ม ---------- */
+
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
   background: var(--blue); color: #fff; text-decoration: none;
@@ -148,7 +136,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 90px; }
   background: var(--blue); color: #fff; font-weight: 600; font-size: 1.15rem;
   display: grid; place-items: center; position: relative;
 }
-/* เส้นเชื่อมระหว่างขั้นตอน */
+
 .step:not(:last-child) .step-no::after {
   content: ''; position: absolute; top: 50px; left: 50%;
   width: 2px; height: calc(100% + 100px); background: var(--border);
@@ -165,14 +153,14 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 90px; }
 .tip  { background: var(--blue-light); color: var(--blue-dark); }
 .warn { background: var(--warn-bg); color: var(--warn); }
 
-/* ช่องใส่รูปภาพประกอบ */
+
 .step-figure { margin-top: 12px; }
 .step-figure img {
   width: 100%; max-width: 640px; border-radius: 12px;
   border: 1px solid var(--border); display: block;
 }
 .step-figure .placeholder { display: none; }
-/* ถ้าไม่พบไฟล์รูป จะซ่อนรูปแล้วแสดงกรอบเทาแทน */
+
 .step-figure.empty img { display: none; }
 .step-figure.empty .placeholder {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -183,7 +171,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 90px; }
 .step-figure .placeholder i { font-size: 2rem; }
 
 
-/* ---------- ช่องกดเลือกเวอร์ชัน Windows ---------- */
+
 .os-tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
 .os-tab {
   flex: 1; min-width: 150px;
@@ -202,7 +190,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 90px; }
   background: #eef2f7; padding: 2px 8px; border-radius: 6px; font-size: .88rem; color: #c7254e;
 }
 
-/* ---------- กรอบวิดีโอ (อัตราส่วน 16:9) ---------- */
+
 .video-wrap {
   position: relative; width: 100%; max-width: 720px; aspect-ratio: 16 / 9;
   margin-top: 14px; border-radius: 12px; overflow: hidden;
@@ -213,7 +201,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 90px; }
 }
 .video-caption { color: var(--gray); font-size: .88rem; margin-top: 8px; }
 
-/* ---------- ศูนย์ดาวน์โหลด ---------- */
+
 .dl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
 .dl-card { display: flex; flex-direction: column; gap: 10px; }
 .dl-card .ico {
@@ -225,7 +213,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 90px; }
 .dl-meta { font-size: .82rem; color: var(--gray); }
 .dl-meta span { margin-right: 14px; }
 
-/* ---------- ปัญหาที่พบบ่อย (Accordion) ---------- */
+
 .acc { background: var(--white); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 14px; overflow: hidden; box-shadow: var(--shadow); }
 .acc-head {
   width: 100%; text-align: left; border: none; background: none; cursor: pointer;
@@ -242,12 +230,10 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 90px; }
   background: #eef2f7; padding: 2px 8px; border-radius: 6px; font-size: .88rem; color: #c7254e;
 }
 
-/* ---------- ส่วนท้ายเว็บ ---------- */
+
 footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20px; }
 
-/* ============================================================
-   Responsive: หน้าจอมือถือ/แท็บเล็ต
-   ============================================================ */
+
 @media (max-width: 800px) {
   .grid-2, .grid-menu { grid-template-columns: 1fr; }
   .hero { flex-direction: column; text-align: center; padding: 32px 22px; }
@@ -255,7 +241,8 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
   .brand span { font-size: .85rem; }
   .step { gap: 14px; }
 
-  /* บนมือถือ เมนูไอคอนจะย้ายไปอยู่ด้านล่างจอ */
+
+  .topbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: #fff; }
   .topbar-inner { justify-content: center; }
   .nav {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
@@ -270,19 +257,13 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
 
 <body>
 
-<!-- ============================================================
-     ส่วนที่ 2: แถบเมนูไอคอน (Navigation)
-     ------------------------------------------------------------
-     - data-page="..." ต้องตรงกับ id ของหน้าด้านล่าง (อย่าแก้ค่านี้ ถ้าไม่ได้เปลี่ยน id หน้า)
-     - [แก้ไข] ชื่อเมนูแก้ที่ข้อความในแท็ก <span>
-     - [แก้ไข] เปลี่ยนไอคอนที่ class เช่น "fa-house" ไปเป็นชื่อไอคอนอื่นของ FontAwesome
-     ============================================================ -->
+
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
       <i class="fa-brands fa-windows"></i>
-      <!-- [แก้ไข] ชื่อสั้นๆ ที่มุมซ้ายบนของเว็บ -->
-      <span>คู่มือติดตั้ง WindowsและWindows os ต่างๆ</span>
+      
+      <span>คู่มือติดตั้ง Windows และ Windows OS ต่างๆ</span>
     </div>
     <nav class="nav">
       <button data-page="home" class="active"><i class="fa-solid fa-house"></i><span>หน้าแรก</span></button>
@@ -293,38 +274,38 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
   </div>
 </header>
 
+<main>
 
 
 
-<!-- ============================================================
-     หน้าที่ 1: หน้าแรก (HOME)
-     ============================================================ -->
+
+
 <section class="page active" id="home">
 
   <div class="hero">
     <div class="hero-icon"><i class="fa-brands fa-windows"></i></div>
     <div>
-      <!-- [แก้ไข] ชื่อโครงงานหลัก -->
+      
       <h1>การศึกษาขั้นตอนการติดตั้งระบบปฏิบัติการ Windows และโปรแกรมพื้นฐานที่จำเป็น
       </h1>
-      <!-- [แก้ไข] คำอธิบายสั้นๆ ใต้ชื่อโครงงาน -->
+   
       <p>โครงงานวิชา IS (Independent Study) — เรียนรู้การติดตั้งระบบปฏิบัติการด้วยตัวเอง ตั้งแต่เตรียมอุปกรณ์จนใช้งานได้จริง</p>
       <button class="btn" onclick="showPage('install')"><i class="fa-solid fa-play"></i> เริ่มดูขั้นตอน</button>
     </div>
   </div>
 
   <div class="grid-2">
-    <!-- [แก้ไข] ส่วนวัตถุประสงค์: เพิ่ม/ลบข้อได้โดยแก้บรรทัด <li>...</li> -->
+
     <div class="card">
       <h3><i class="fa-solid fa-bullseye"></i>วัตถุประสงค์ของโครงงาน</h3>
-      <ul>
-        <li>1. เพื่อศึกษาขั้นตอนการติดตั้งระบบปฏิบัติการ Windows อย่างถูกต้อง</li>
-        <li>2. เพื่อศึกษาวิธีการเตรียมอุปกรณ์และไฟล์ที่จำเป็นก่อนการติดตั้ง Windows</li>
-        <li>3. เพื่อจัดทำคู่มือขั้นตอนการติดตั้ง Windows และโปรแกรมพื้นฐานสำหรับผู้ที่สนใจนำไปใช้งานได้อย่างถูกต้อง</li>
-      </ul>
+      <ol>
+        <li>เพื่อศึกษาขั้นตอนการติดตั้งระบบปฏิบัติการ Windows อย่างถูกต้อง</li>
+        <li>เพื่อศึกษาวิธีการเตรียมอุปกรณ์และไฟล์ที่จำเป็นก่อนการติดตั้ง Windows</li>
+        <li>เพื่อจัดทำคู่มือขั้นตอนการติดตั้ง Windows และโปรแกรมพื้นฐานสำหรับผู้ที่สนใจนำไปใช้งานได้อย่างถูกต้อง</li>
+      </ol>
     </div>
 
-    <!-- [แก้ไข] ส่วนผู้จัดทำ: แก้ชื่อ รหัสนักเรียน ครูที่ปรึกษา ได้ที่นี่ -->
+   
     <div class="card">
       <h3><i class="fa-solid fa-users"></i>ผู้จัดทำ</h3>
       <div class="member"><i class="fa-solid fa-user"></i> เด็กชายธนกร ชูสาย (เลขที่ 9)</div>
@@ -336,7 +317,7 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
     </div>
   </div>
 
-  <!-- การ์ดเมนูลัด (คลิกเพื่อไปหน้านั้น) — ไม่ต้องแก้ไข ยกเว้นข้อความคำอธิบาย -->
+  
   <div class="grid-menu">
     <div class="card menu-card" onclick="showPage('install')">
       <div class="ico"><i class="fa-solid fa-list-check"></i></div>
@@ -358,23 +339,13 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
 </section>
 
 
-<!-- ============================================================
-     หน้าที่ 2: ขั้นตอนการติดตั้ง (INSTALLATION GUIDE)
-     ------------------------------------------------------------
-     วิธีใส่รูปภาพประกอบ (ง่ายที่สุด):
-       1) สร้างโฟลเดอร์ชื่อ images ไว้ในที่เดียวกับไฟล์ index.html นี้
-       2) เอารูปไปวางในโฟลเดอร์ แล้วตั้งชื่อตามที่เขียนไว้ใน src="images/..." ของแต่ละขั้นตอน
-          เช่น step1.jpg, step2.jpg ...
-       3) เปิดเว็บใหม่ รูปจะขึ้นเอง (ถ้ายังไม่มีรูปจะแสดงกรอบเทา "ใส่รูปภาพที่นี่")
-     อยากเปลี่ยนชื่อไฟล์รูป: แก้ที่ src="images/ชื่อไฟล์.jpg" ได้เลย
-     อยากเพิ่มขั้นตอนใหม่: คัดลอกบล็อก <div class="step">...</div> ทั้งก้อน แล้วแก้เลขและเนื้อหา
-     ============================================================ -->
+
 <section class="page" id="install">
-  <h2 class="page-title"><i class="fa-solid fa-list-check"></i><span id="install-title">วิธีติดตั้ง Windows 11</span></h2>
-  <p class="page-sub">เลือกเวอร์ชันที่ต้องการด้านล่าง แล้วทำตามทีละขั้นตอนตั้งแต่เตรียมอุปกรณ์จนติดตั้งเสร็จสมบูรณ์</p>
+  <h2 class="page-title"><i class="fa-solid fa-list-check"></i><span id="install-title">ขั้นตอนการติดตั้ง Windows 11</span></h2>
+  <p class="page-sub">ทำตามทีละขั้นตอนตั้งแต่เตรียมอุปกรณ์จนติดตั้งเสร็จสมบูรณ์</p>
 
 
-  <!-- ===== ช่องกดเลือกเวอร์ชัน Windows ===== -->
+
   <div class="os-tabs" role="tablist">
     <button class="os-tab active" data-os="win11"><i class="fa-brands fa-windows"></i><span>Windows 11</span></button>
     <button class="os-tab" data-os="win10"><i class="fa-brands fa-windows"></i><span>Windows 10</span></button>
@@ -385,7 +356,7 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
 
   <div class="card os-panel active" id="os-win11">
 
-    <!-- ===== ขั้นตอนที่ 1 ===== -->
+
     <div class="step">
       <div class="step-no">1</div>
       <div class="step-body">
@@ -407,7 +378,7 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
       </div>
     </div>
 
-    <!-- ===== ขั้นตอนที่ 2 ===== -->
+
     <div class="step">
       <div class="step-no">2</div>
       <div class="step-body">
@@ -424,7 +395,7 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
       </div>
     </div>
 
-    <!-- ===== ขั้นตอนที่ 3 ===== -->
+
     <div class="step">
       <div class="step-no">3</div>
       <div class="step-body">
@@ -444,7 +415,7 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
       </div>
     </div>
 
-    <!-- ===== ขั้นตอนที่ 4 ===== -->
+
     <div class="step">
       <div class="step-no">4</div>
       <div class="step-body">
@@ -467,7 +438,7 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
       </div>
     </div>
 
-    <!-- ===== ขั้นตอนที่ 5 ===== -->
+ 
     <div class="step">
       <div class="step-no">5</div>
       <div class="step-body">
@@ -486,7 +457,7 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
       </div>
     </div>
 
-    <!-- ===== ขั้นตอนที่ 6 ===== -->
+
     <div class="step">
       <div class="step-no">6</div>
       <div class="step-body">
@@ -504,7 +475,7 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
       </div>
     </div>
 
-    <!-- ===== ขั้นตอนที่ 7 ===== -->
+
     <div class="step">
       <div class="step-no">7</div>
       <div class="step-body">
@@ -523,7 +494,7 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
       </div>
     </div>
 
-    <!-- ===== ขั้นตอนที่ 8 ===== -->
+
     <div class="step">
       <div class="step-no"><i class="fa-solid fa-check"></i></div>
       <div class="step-body">
@@ -543,7 +514,7 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
 
   </div>
 
-  <!-- ============ Windows 10 ============ -->
+
   <div class="card os-panel" id="os-win10">
 
     <div class="step">
@@ -824,33 +795,29 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
     <div class="step">
       <div class="step-no">1</div>
       <div class="step-body">
-        <!-- [แก้ไข] หัวข้อขั้นตอน -->
-        <h3>วิธีการลงไฟล์Flash Drive สำหรับลงWindows</h3>
-        <!-- [แก้ไข] คำอธิบายสั้นๆ ของขั้นตอนนี้ -->
-        <p>โหลดแอปRufus และ โหลดไฟล์ ISO ของ Windowsที่คุณต้องการ</p>
+        <h3>วิธีลงไฟล์ Flash Drive สำหรับลง Windows</h3>
+        <p>โหลดแอป Rufus และโหลดไฟล์ ISO ของ Windows ที่คุณต้องการ</p>
+        <p>สิ่งที่ต้องใช้:</p>
         <ol>
-          <!-- [แก้ไข] เพิ่ม/ลบข้อได้ตามต้องการ -->
-          <li>สิ่งที่ต้องจำใช้ </li>
-          <li>1. Flash Drive</li>
-          <li>2.แอป Rufus</li>
-          <li>3.ไฟล์ ISOหรือไฟล์Windowsนั้นเอง </li>
+          <li>Flash Drive</li>
+          <li>แอป Rufus</li>
+          <li>ไฟล์ ISO หรือไฟล์ Windows นั่นเอง</li>
         </ol>
         <div class="warn"><i class="fa-solid fa-triangle-exclamation"></i> ข้อมูลใน Flash Drive จะถูกลบทั้งหมด</div>
-       
-        
+
         <a class="btn" href="https://youtu.be/-KkXy0sTBBw?si=U3zijtl6R_t3mXk9" target="_blank" rel="noopener">
-  <i class="fa-solid fa-link"></i> กดเพิ่อไปยังคลิปสอนดาวโหลด
-</a>
-      <iframe width="560" height="315" src="https://www.youtube.com/embed/-KkXy0sTBBw?si=dNr_FdRziWHyo2bw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-          <div class="tip"><i class="fa-solid fa-lightbulb"></i> หากไม่สามารถดูคลิปที่shows บนเว็บไซต์ได้ควรคลิกเพื่อเปิดบนyoutube</div>
-          </div>
-        <p class="video-caption">[ใส่คำบรรยายใต้วิดีโอ เช่น: วิดีโอสาธิตการเขียนไฟล์ลง Flash Drive]</p>
+          <i class="fa-solid fa-link"></i> กดเพื่อไปยังคลิปสอนดาวน์โหลด
+        </a>
+        <div class="video-wrap">
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/-KkXy0sTBBw?si=AGlxYDnleQ4rYkCV" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="tip"><i class="fa-solid fa-lightbulb"></i> หากขึ้น Error 153 ให้คลิกเพื่อเปิดดูบน YouTube</div>
       </div>
     </div>
 
   </div>
 
-  <!-- ============ Windows Custom 2 (แก้ชื่อ/ขั้นตอนให้ตรงกับ Custom ตัวที่ 2 ได้เลย) ============ -->
+ 
   <div class="card os-panel" id="os-custom2">
 
     <div class="step">
@@ -976,34 +943,28 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
 </section>
 
 
-<!-- ============================================================
-     หน้าที่ 3: ศูนย์ดาวน์โหลด (DOWNLOADS)
-     ------------------------------------------------------------
-     วิธีเปลี่ยนลิงก์ดาวน์โหลด:
-       ค้นหาคำว่า "เปลี่ยนลิงก์ดาวน์โหลดตรงนี้" แล้วแก้ข้อความหลัง href="..."
-       เป็นลิงก์จริงของคุณ (ลิงก์ต้องขึ้นต้นด้วย https://)
-     อยากเพิ่มการ์ดใหม่: คัดลอกบล็อก <div class="card dl-card">...</div> ทั้งก้อน
-     ============================================================ -->
+
+
 <section class="page" id="download">
   <h2 class="page-title"><i class="fa-solid fa-download"></i>ศูนย์ดาวน์โหลด</h2>
   <p class="page-sub">รวมไฟล์และโปรแกรมที่จำเป็นสำหรับการติดตั้ง Windows </p>
 
   <div class="dl-grid">
 
-    <!-- ===== การ์ดที่ 1: ไฟล์ติดตั้ง Windows  (ISO) ===== -->
+    
     <div class="card dl-card">
       <div class="ico"><i class="fa-brands fa-windows"></i></div>
-      <h3>ไฟล์ติดตั้ง Windows 11  (ISO)</h3>
+      <h3>ไฟล์ติดตั้ง Windows 11 (ISO)</h3>
       <p>ไฟล์ติดตั้งระบบปฏิบัติการ Windows  สำหรับนำไปเขียนลง Flash Drive</p>
       <div class="dl-meta">
-        <!-- [แก้ไข] ขนาดไฟล์ / เวอร์ชัน -->
+       
         <span><i class="fa-solid fa-hard-drive"></i> ~5.5 GB</span>
         <span><i class="fa-solid fa-tag"></i> 64-bit</span>
       </div>
       <a class="btn" href="https://drive.google.com/drive/folders/1xiXVbXaJ8W8DTPUh-T500msRVhckeBge?usp=drive_link" target="_blank" rel="noopener"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a>
     </div>
 
-    <!-- ===== ไฟล์ ISO Windows 10 (เปลี่ยนลิงก์ href ได้) ===== -->
+  
     <div class="card dl-card">
       <div class="ico"><i class="fa-brands fa-windows"></i></div>
       <h3>ไฟล์ติดตั้ง Windows 10 (ISO)</h3>
@@ -1015,7 +976,7 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
       <a class="btn" href="https://drive.google.com/drive/folders/1J6VnyFSz4pW5URSTSBUqqzp13Gy488Ju?usp=drive_link" target="_blank" rel="noopener"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a>
     </div>
 
-    <!-- ===== ไฟล์ ISO Windows Custom (เปลี่ยนลิงก์ href ได้) ===== -->
+    
     <div class="card dl-card">
       <div class="ico"><i class="fa-solid fa-sliders"></i></div>
       <h3>ไฟล์ติดตั้ง Windows kernel (ISO)</h3>
@@ -1027,10 +988,10 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
       <a class="btn" href="https://drive.google.com/drive/folders/1eZZ7oKZsPh57f5b9Vu2hY8RTf5KBr5IR?usp=drive_link" target="_blank" rel="noopener"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a>
     </div>
 
-    <!-- ===== ไฟล์ ISO Windows Custom 2 (เปลี่ยนลิงก์ href ได้) ===== -->
+    
     <div class="card dl-card">
       <div class="ico"><i class="fa-solid fa-sliders"></i></div>
-      <h3>ไฟล์ติดตั้ง  Windows GhostSpectre (ISO)</h3>
+      <h3>ไฟล์ติดตั้ง Windows GhostSpectre (ISO)</h3>
       <p>Windows ที่ปรับแต่งแล้ว เหมาะกับเครื่องสเปกต่ำ (ควรสแกนไวรัสก่อนใช้งาน)</p>
       <div class="dl-meta">
         <span><i class="fa-solid fa-hard-drive"></i> ตามไฟล์</span>
@@ -1039,11 +1000,11 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
       <a class="btn" href="https://drive.google.com/drive/folders/1YU3w6Y1MYDZPEtMStVt_1sNlEa5jvN48?usp=drive_link" target="_blank" rel="noopener"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a>
     </div>
 
-    <!-- ===== การ์ดที่ 2: โปรแกรม Rufus ===== -->
+   
     <div class="card dl-card">
       <div class="ico"><i class="fa-brands fa-usb"></i></div>
       <h3>โปรแกรม Rufus</h3>
-      <p>โปรแกรมสำหรับสร้าง Flash Drive ที่บูตได้ (Bootable USB) ใช้งานง่าย ไม่ต้องติดตั้ง          (แนะนำโหลดตัวบนสุดหรือ rufus-4.16.exe หรือ โหลดต้ว rufus- รุ่นล่าสุด .exe)</p>
+      <p>โปรแกรมสำหรับสร้าง Flash Drive ที่บูตได้ (Bootable USB) ใช้งานง่าย ไม่ต้องติดตั้ง          (แนะนำโหลดตัวบนสุดหรือ rufus-4.16.exe หรือ โหลดตัว rufus- รุ่นล่าสุด .exe)</p>
       <div class="dl-meta">
         <span><i class="fa-solid fa-hard-drive"></i> ~1.5 MB</span>
         <span><i class="fa-solid fa-tag"></i> Portable</span>
@@ -1051,7 +1012,7 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
       <a class="btn" href="https://rufus.ie/th/" target="_blank" rel="noopener"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a>
     </div>
 
-    <!-- ===== การ์ดที่ 3: ไดรเวอร์พื้นฐาน ===== -->
+
     <div class="card dl-card">
       <div class="ico"><i class="fa-solid fa-microchip"></i></div>
       <h3>ไดรเวอร์พื้นฐาน</h3>
@@ -1060,11 +1021,10 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
         <span><i class="fa-solid fa-hard-drive"></i> ตามผู้ผลิต</span>
         <span><i class="fa-solid fa-tag"></i> ล่าสุด</span>
       </div>
-      <!-- เปลี่ยนลิงก์ดาวน์โหลดตรงนี้ -->
+      
       <a class="btn" href="https://example.com" target="_blank" rel="noopener"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a>
     </div>
 
-    <!-- ===== การ์ดที่ 4: โปรแกรมจำเป็นหลังลงวินโดวส์ ===== -->
     <div class="card dl-card">
       <div class="ico"><i class="fa-solid fa-box-open"></i></div>
       <h3>โปรแกรมจำเป็นหลังลง Windows</h3>
@@ -1073,7 +1033,7 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
         <span><i class="fa-solid fa-hard-drive"></i> ~500 MB</span>
         <span><i class="fa-solid fa-tag"></i> ชุดรวม</span>
       </div>
-      <!-- เปลี่ยนลิงก์ดาวน์โหลดตรงนี้ -->
+    
       <a class="btn" href="https://example.com" target="_blank" rel="noopener"><i class="fa-solid fa-download"></i> ดาวน์โหลด</a>
     </div>
 
@@ -1081,17 +1041,12 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
 </section>
 
 
-<!-- ============================================================
-     หน้าที่ 4: ปัญหาที่พบบ่อยและการแก้ไข (TROUBLESHOOTING)
-     ------------------------------------------------------------
-     อยากเพิ่มปัญหาใหม่: คัดลอกบล็อก <div class="acc">...</div> ทั้งก้อน
-     แล้วแก้หัวข้อ (ในปุ่ม acc-head) และเนื้อหา (ใน acc-body)
-     ============================================================ -->
+
 <section class="page" id="trouble">
   <h2 class="page-title"><i class="fa-solid fa-screwdriver-wrench"></i>ปัญหาที่พบบ่อยและการแก้ไข</h2>
   <p class="page-sub">คลิกที่หัวข้อเพื่อดูวิธีแก้ไข</p>
 
-  <!-- ปัญหาที่ 1 -->
+ 
   <div class="acc open">
     <button class="acc-head"><i class="fa-solid fa-hard-drive lead"></i>ไม่พบไดรฟ์ตอนเลือกที่ติดตั้ง (No drives found)<i class="fa-solid fa-chevron-down arrow"></i></button>
     <div class="acc-body">
@@ -1104,7 +1059,7 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
     </div>
   </div>
 
-  <!-- ปัญหาที่ 2 -->
+  
   <div class="acc">
     <button class="acc-head"><i class="fa-solid fa-shield-halved lead"></i>เครื่องนี้ไม่สามารถใช้งาน Windows 11 ได้ (TPM 2.0)<i class="fa-solid fa-chevron-down arrow"></i></button>
     <div class="acc-body">
@@ -1118,7 +1073,7 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
     </div>
   </div>
 
-  <!-- ปัญหาที่ 3 -->
+
   <div class="acc">
     <button class="acc-head"><i class="fa-brands fa-usb lead"></i>เครื่องไม่บูตจาก Flash Drive<i class="fa-solid fa-chevron-down arrow"></i></button>
     <div class="acc-body">
@@ -1131,7 +1086,7 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
     </div>
   </div>
 
-  <!-- ปัญหาที่ 4 -->
+
   <div class="acc">
     <button class="acc-head"><i class="fa-solid fa-wifi lead"></i>ไม่มีอินเทอร์เน็ตตอนตั้งค่าเริ่มต้น (OOBE)<i class="fa-solid fa-chevron-down arrow"></i></button>
     <div class="acc-body">
@@ -1144,7 +1099,7 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
     </div>
   </div>
 
-  <!-- ปัญหาที่ 5 -->
+
   <div class="acc">
     <button class="acc-head"><i class="fa-solid fa-rotate lead"></i>ติดตั้งค้างหรือรีสตาร์ทวนซ้ำ<i class="fa-solid fa-chevron-down arrow"></i></button>
     <div class="acc-body">
@@ -1162,52 +1117,46 @@ footer { text-align: center; color: var(--gray); font-size: .85rem; padding: 20p
 </main>
 
 <footer>
-  <!-- [แก้ไข] ข้อความท้ายเว็บ / ปีการศึกษา -->
-  © 2569 โครงงานวิชา IS — คู่มือติดตั้ง WindowsและWindows os ต่างๆ ด้วยตนเอง
+
+  © 2569 โครงงานวิชา IS — คู่มือติดตั้ง Windows และ Windows OS ต่างๆ ด้วยตนเอง
 </footer>
 
 
 <script>
-/* ============================================================
-   ส่วนที่ 3: JavaScript ควบคุมการสลับหน้า
-   ------------------------------------------------------------
-   ปกติไม่ต้องแก้ไขส่วนนี้ ทำหน้าที่:
-   1) สลับหน้าเมื่อคลิกไอคอนเมนู โดยไม่โหลดเว็บใหม่
-   2) เปิด-ปิดกล่องคำตอบในหน้าแก้ปัญหา
-   ============================================================ */
 
-// ฟังก์ชันสลับหน้า: ใช้งานโดย showPage('home'), showPage('install'), showPage('download'), showPage('trouble')
+
+
 function showPage(pageId) {
-  // ซ่อนทุกหน้า
+ 
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  // แสดงเฉพาะหน้าที่เลือก
+  
   const target = document.getElementById(pageId);
   if (!target) return;
   target.classList.add('active');
 
-  // ไฮไลต์ปุ่มเมนูที่ตรงกับหน้านี้
+  
   document.querySelectorAll('.nav button').forEach(b => {
     b.classList.toggle('active', b.dataset.page === pageId);
   });
 
-  // เลื่อนกลับขึ้นบนสุด และจำหน้าไว้ที่ URL (รีเฟรชแล้วยังอยู่หน้าเดิม)
+  
   window.scrollTo({ top: 0, behavior: 'smooth' });
   history.replaceState(null, '', '#' + pageId);
 }
 
-// ผูกการคลิกกับปุ่มเมนูไอคอนทุกปุ่ม
+
 document.querySelectorAll('.nav button').forEach(btn => {
   btn.addEventListener('click', () => showPage(btn.dataset.page));
 });
 
-// กล่องคำตอบ (Accordion) หน้าแก้ปัญหา: คลิกหัวข้อเพื่อเปิด/ปิด
+
 document.querySelectorAll('.acc-head').forEach(head => {
   head.addEventListener('click', () => head.parentElement.classList.toggle('open'));
 });
 
 
-// สลับแท็บเลือกเวอร์ชัน Windows ในหน้าขั้นตอนติดตั้ง
-const osTitles = { win11: 'ขั้นตอนการติดตั้ง Windows 11', win10: 'ขั้นตอนการติดตั้ง Windows 10', custom: 'ขั้นตอนการติดตั้ง Windows Custom 1', custom2: 'ขั้นตอนการติดตั้ง Windows Custom 2', flash: 'วิธีลงไฟล์ Flash Drive' };
+
+const osTitles = { win11: 'ขั้นตอนการติดตั้ง Windows 11', win10: 'ขั้นตอนการติดตั้ง Windows 10', custom: 'ขั้นตอนการติดตั้ง Windows GhostSpectre', custom2: 'ขั้นตอนการติดตั้ง Windows kernel', flash: 'วิธีลงไฟล์ Flash Drive' };
 document.querySelectorAll('.os-tab').forEach(tab => {
   tab.addEventListener('click', () => {
     const os = tab.dataset.os;
@@ -1217,7 +1166,7 @@ document.querySelectorAll('.os-tab').forEach(tab => {
   });
 });
 
-// เมื่อเปิดเว็บ: ถ้า URL มี #install เป็นต้น ให้เปิดหน้านั้นเลย
+
 const startPage = location.hash.replace('#', '');
 if (startPage && document.getElementById(startPage)) showPage(startPage);
 </script>
